@@ -121,7 +121,7 @@ public partial class DashboardUserControl : UserControl
             {
                 Icon = t.Priority == TicketPriority.Critical ? "🔥" : "⚠️",
                 Title = $"#{t.Id} {t.Title}",
-                Requester = t.RequesterEmployee.FullName
+                Requester = t.RequesterEmployee?.FullName ?? "Unknown"
             }).ToList();
 
             gridActivity.DataSource = feedData;

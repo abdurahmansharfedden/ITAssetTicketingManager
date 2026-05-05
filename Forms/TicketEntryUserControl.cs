@@ -91,13 +91,16 @@ public partial class TicketEntryUserControl : UserControl
         }
 
         // 2. Create the Ticket Object
+        var requester = _context.Employees.Find(1);
         var newTicket = new Ticket
         {
+            Id = _context.Tickets.Count > 0 ? _context.Tickets.Max(t => t.Id) + 1 : 1,
             Title = txtTitle.Text.Trim(),
             Description = rtbDescription.Text.Trim(),
             Category = (TicketCategory)cmbCategory.SelectedItem,
             Priority = (TicketPriority)cmbPriority.SelectedItem!,
             RequesterEmployeeId = 1,
+            RequesterEmployee = requester!,
             Status = TicketStatus.Open,
             CreatedAt = DateTime.UtcNow
         };
