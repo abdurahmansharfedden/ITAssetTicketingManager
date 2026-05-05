@@ -45,6 +45,14 @@ public static class DbContextFactory
             .UseNpgsql(connectionString)
             .Options;
 
-        return new ApplicationDbContext(options);
+        var context = new ApplicationDbContext(options);
+
+        // Auto-inject the CurrentStaffId if a session exists
+        if (ITAssetTicketingManager.Security.SessionManager.CurrentUser != null)
+        {
+            context.CurrentStaffId = ITAssetTicketingManager.Security.SessionManager.CurrentUser.Id;
+        }
+
+        return context;
     }
 }

@@ -236,6 +236,9 @@ namespace ITAssetTicketingManager.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<int>("Priority")
+                        .HasColumnType("integer");
+
                     b.Property<int?>("RelatedAssetId")
                         .HasColumnType("integer");
 
@@ -260,6 +263,49 @@ namespace ITAssetTicketingManager.Migrations
                     b.HasIndex("RequesterEmployeeId");
 
                     b.ToTable("Tickets");
+                });
+
+            modelBuilder.Entity("ITAssetTicketingManager.Models.TicketHistoryLog", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ActionType")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<string>("NewState")
+                        .HasMaxLength(512)
+                        .HasColumnType("character varying(512)");
+
+                    b.Property<int>("PerformedByStaffId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("PreviousState")
+                        .HasMaxLength(512)
+                        .HasColumnType("character varying(512)");
+
+                    b.Property<string>("SystemNote")
+                        .HasMaxLength(1024)
+                        .HasColumnType("character varying(1024)");
+
+                    b.Property<int>("TicketId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("Timestamp")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PerformedByStaffId");
+
+                    b.HasIndex("TicketId");
+
+                    b.ToTable("TicketLogs");
                 });
 
             modelBuilder.Entity("ITAssetTicketingManager.Models.Asset", b =>
@@ -325,6 +371,25 @@ namespace ITAssetTicketingManager.Migrations
                     b.Navigation("RelatedAsset");
 
                     b.Navigation("RequesterEmployee");
+                });
+
+            modelBuilder.Entity("ITAssetTicketingManager.Models.TicketHistoryLog", b =>
+                {
+                    b.HasOne("ITAssetTicketingManager.Models.Staff", "PerformedByStaff")
+                        .WithMany()
+                        .HasForeignKey("PerformedByStaffId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ITAssetTicketingManager.Models.Ticket", "Ticket")
+                        .WithMany()
+                        .HasForeignKey("TicketId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("PerformedByStaff");
+
+                    b.Navigation("Ticket");
                 });
 
             modelBuilder.Entity("ITAssetTicketingManager.Models.Asset", b =>

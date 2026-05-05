@@ -22,6 +22,9 @@ public class Ticket
     [Required]
     public TicketStatus Status { get; set; } = TicketStatus.Open;
 
+    [Required]
+    public TicketPriority Priority { get; set; } = TicketPriority.Low;
+
     /// <summary>UTC timestamp set automatically at creation time.</summary>
     [Required]
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;

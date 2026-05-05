@@ -34,6 +34,7 @@ public sealed class ApplicationDbContext : DbContext
     public DbSet<Asset>             Assets            { get; set; } = null!;
     public DbSet<Ticket>            Tickets           { get; set; } = null!;
     public DbSet<AssetHistoryLog>   AssetLogs         { get; set; } = null!;
+    public DbSet<TicketHistoryLog>  TicketLogs        { get; set; } = null!;
     public DbSet<KnowledgeArticle>  KnowledgeArticles { get; set; } = null!;
 
     // ── Session context (set after login) ─────────────────────────────────
@@ -179,6 +180,30 @@ public sealed class ApplicationDbContext : DbContext
                   .OnDelete(DeleteBehavior.Restrict);
         });
 
+        // ── TicketHistoryLog ──────────────────────────────────────────────
+        modelBuilder.Entity<TicketHistoryLog>(entity =>
+        {
+            entity.HasKey(l => l.Id);
+
+            entity.Property(l => l.ActionType).HasMaxLength(64).IsRequired();
+            entity.Property(l => l.PreviousState).HasMaxLength(512);
+            entity.Property(l => l.NewState).HasMaxLength(512);
+            entity.Property(l => l.SystemNote).HasMaxLength(1024);
+            entity.Property(l => l.Timestamp).IsRequired();
+
+            // Log → Ticket (required; no cascade delete — preserve history)
+            entity.HasOne(l => l.Ticket)
+                  .WithMany()
+                  .HasForeignKey(l => l.TicketId)
+                  .OnDelete(DeleteBehavior.Restrict);
+
+            // Log → Staff
+            entity.HasOne(l => l.PerformedByStaff)
+                  .WithMany()
+                  .HasForeignKey(l => l.PerformedByStaffId)
+                  .OnDelete(DeleteBehavior.Restrict);
+        });
+
         // ── KnowledgeArticle ──────────────────────────────────────────────
         modelBuilder.Entity<KnowledgeArticle>(entity =>
         {
@@ -210,6 +235,7 @@ public sealed class ApplicationDbContext : DbContext
     public override int SaveChanges()
     {
         InterceptAssetStatusChanges();
+        InterceptTicketStatusChanges();
         return base.SaveChanges();
     }
 
@@ -217,6 +243,7 @@ public sealed class ApplicationDbContext : DbContext
     public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
         InterceptAssetStatusChanges();
+        InterceptTicketStatusChanges();
         return base.SaveChangesAsync(cancellationToken);
     }
 
@@ -268,6 +295,53 @@ public sealed class ApplicationDbContext : DbContext
             };
 
             AssetLogs.Add(log);
+        }
+    }
+
+    /// <summary>
+    /// Scans the <see cref="ChangeTracker"/> for modified <see cref="Ticket"/> entries
+    /// whose <see cref="Ticket.Status"/> property has changed.
+    /// For each such ticket, a new <see cref="TicketHistoryLog"/> is added to the
+    /// context so it is persisted in the same <c>SaveChanges</c> call.
+    /// </summary>
+    private void InterceptTicketStatusChanges()
+    {
+        IEnumerable<EntityEntry<Ticket>> changedTickets = ChangeTracker
+            .Entries<Ticket>()
+            .Where(e => e.State == EntityState.Modified);
+
+        foreach (EntityEntry<Ticket> entry in changedTickets)
+        {
+            PropertyEntry<Ticket, TicketStatus> statusProperty =
+                entry.Property(t => t.Status);
+
+            if (!statusProperty.IsModified)
+                continue;
+
+            TicketStatus previousStatus = (TicketStatus)statusProperty.OriginalValue!;
+            TicketStatus newStatus      = statusProperty.CurrentValue;
+
+            if (previousStatus == newStatus)
+                continue;
+
+            int staffId = CurrentStaffId
+                ?? throw new InvalidOperationException(
+                    "ApplicationDbContext.CurrentStaffId must be set before calling SaveChanges " +
+                    "when modifying Ticket records. Set it immediately after login.");
+
+            var log = new TicketHistoryLog
+            {
+                TicketId            = entry.Entity.Id,
+                PerformedByStaffId  = staffId,
+                Timestamp           = DateTime.UtcNow,
+                ActionType          = "StatusChange",
+                PreviousState       = previousStatus.ToString(),
+                NewState            = newStatus.ToString(),
+                SystemNote          = $"Status automatically changed from '{previousStatus}' " +
+                                      $"to '{newStatus}' by the system audit interceptor."
+            };
+
+            TicketLogs.Add(log);
         }
     }
 }

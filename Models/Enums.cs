@@ -38,3 +38,12 @@ public enum TicketStatus
     InProgress,
     Resolved
 }
+
+/// <summary>Level of urgency for a ticket.</summary>
+public enum TicketPriority
+{
+    Low,
+    Medium,
+    High,
+    Critical
+}
