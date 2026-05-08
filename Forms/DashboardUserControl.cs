@@ -32,7 +32,7 @@ public partial class DashboardUserControl : UserControl
         lblToday.Text = $"📅  {DateTime.Now:dddd, MMMM d, yyyy}";
         lblTitle.Text = $"Welcome back, {ITAssetTicketingManager.Security.SessionManager.CurrentUser?.FullName} ({ITAssetTicketingManager.Security.SessionManager.CurrentUser?.Role})";
 
-        btnAddStaff.Visible = ITAssetTicketingManager.Security.SessionManager.CurrentUser?.Role == StaffRole.Admin;
+
     }
 
     private void ConfigureGrid()
@@ -164,15 +164,7 @@ public partial class DashboardUserControl : UserControl
         chkTasks.Items.Add("Run daily PostgreSQL backup script", false);
     }
 
-    private void btnAddStaff_Click(object? sender, EventArgs e)
-    {
-        using var ctx = ITAssetTicketingManager.Data.DbContextFactory.Create();
-        using var form = new StaffEntryForm(ctx);
-        form.ShowDialog();
-    }
 
-    private void btnAddStaff_MouseEnter(object? sender, EventArgs e) => btnAddStaff.BackColor = ColAccentHover;
-    private void btnAddStaff_MouseLeave(object? sender, EventArgs e) => btnAddStaff.BackColor = ColAccent;
 
     private void split_HandleCreated(object? sender, EventArgs e)
     {

@@ -71,32 +71,12 @@ public partial class SettingsUserControl : UserControl
         var cellValue = gridStaff.Rows[e.RowIndex].Cells["ID"]?.Value;
         if (cellValue is int staffId)
         {
-            var result = MessageBox.Show("Are you sure you want to revoke access and delete this IT Staff account?", "Revoke Access", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
-            if (result == DialogResult.Yes)
+            using var ctx = DbContextFactory.Create();
+            using var form = new EditStaffForm(ctx, staffId);
+            if (form.ShowDialog() == DialogResult.OK)
             {
-                using var ctx = DbContextFactory.Create();
-                var staff = ctx.Staff.Find(staffId);
-                if (staff != null)
-                {
-                    if (staff.Id == ITAssetTicketingManager.Security.SessionManager.CurrentUser?.Id)
-                    {
-                        MessageBox.Show("You cannot delete your own account.", "Action Blocked", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        return;
-                    }
-
-                    bool hasTickets = ctx.Tickets.Any(t => t.AssignedStaffId == staffId);
-                    if (hasTickets)
-                    {
-                        MessageBox.Show("Cannot delete staff member. They have tickets assigned to them.", "Action Blocked", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        return;
-                    }
-
-                    ctx.Staff.Remove(staff);
-                    ctx.SaveChanges();
-
-                    using var reloadCtx = DbContextFactory.Create();
-                    LoadData(reloadCtx);
-                }
+                using var reloadCtx = DbContextFactory.Create();
+                LoadData(reloadCtx);
             }
         }
     }

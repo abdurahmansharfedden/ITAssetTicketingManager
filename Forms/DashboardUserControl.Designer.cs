@@ -8,7 +8,6 @@ partial class DashboardUserControl
     private System.Windows.Forms.Label lblTitle;
     private System.Windows.Forms.FlowLayoutPanel rightFlow;
     private System.Windows.Forms.Label lblToday;
-    private System.Windows.Forms.Button btnAddStaff;
     private System.Windows.Forms.Panel pnlStatsRow;
     private System.Windows.Forms.TableLayoutPanel gridStats;
     private System.Windows.Forms.Panel pnlStat1;
@@ -63,7 +62,7 @@ partial class DashboardUserControl
         lblTitle = new Label();
         rightFlow = new FlowLayoutPanel();
         lblToday = new Label();
-        btnAddStaff = new Button();
+
         pnlStatsRow = new Panel();
         gridStats = new TableLayoutPanel();
         margin1 = new Panel();
@@ -153,7 +152,7 @@ partial class DashboardUserControl
         // 
         rightFlow.AutoSize = true;
         rightFlow.Controls.Add(lblToday);
-        rightFlow.Controls.Add(btnAddStaff);
+
         rightFlow.Dock = DockStyle.Right;
         rightFlow.FlowDirection = FlowDirection.RightToLeft;
         rightFlow.Location = new Point(1107, 0);
@@ -178,7 +177,7 @@ partial class DashboardUserControl
         // 
         // btnAddStaff
         // 
-        btnAddStaff.BackColor = Color.FromArgb(0, 86, 179);
+
         btnAddStaff.Cursor = Cursors.Hand;
         btnAddStaff.FlatAppearance.BorderSize = 0;
         btnAddStaff.FlatStyle = FlatStyle.Flat;

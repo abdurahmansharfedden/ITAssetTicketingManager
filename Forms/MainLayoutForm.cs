@@ -50,6 +50,7 @@ public partial class MainLayoutForm : Form
 
         if (ITAssetTicketingManager.Security.SessionManager.CurrentUser?.Role != ITAssetTicketingManager.Models.StaffRole.Admin)
         {
+            btnNavRoster.Visible = false;
             btnNavSettings.Visible = false;
             btnNavAuditTrail.Visible = false;
         }
@@ -182,11 +183,8 @@ public partial class MainLayoutForm : Form
 
     public void SwitchToTicketsList()
     {
-        btnCreateTicket.PerformClick();
+        btnNavTickets.PerformClick();
     }
-
-    private void btnCreateTicket_MouseEnter(object? sender, EventArgs e) => btnCreateTicket.BackColor = Color.FromArgb(0, 103, 214);
-    private void btnCreateTicket_MouseLeave(object? sender, EventArgs e) => btnCreateTicket.BackColor = Color.FromArgb(0, 86, 179);
 
     [System.Runtime.InteropServices.DllImport("Gdi32.dll")]
     private static extern IntPtr CreateRoundRectRgn(int nLeftRect, int nTopRect, int nRightRect, int nBottomRect, int nWidthEllipse, int nHeightEllipse);

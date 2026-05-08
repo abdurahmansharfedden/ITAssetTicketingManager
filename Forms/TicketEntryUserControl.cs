@@ -15,6 +15,14 @@ public partial class TicketEntryUserControl : UserControl
 
     private ApplicationDbContext? _context;
 
+    /// <summary>Helper for the employee dropdown items.</summary>
+    private class EmployeeItem
+    {
+        public int Id { get; set; }
+        public string Name { get; set; } = string.Empty;
+        public override string ToString() => Name;
+    }
+
     public TicketEntryUserControl()
     {
         InitializeComponent();
@@ -31,6 +39,7 @@ public partial class TicketEntryUserControl : UserControl
         
         if (halfWidth > 0)
         {
+            cmbRequester.Width = totalWidth;
             cmbCategory.Width = halfWidth;
             
             lblPriority.Left = cmbCategory.Right + gap;
@@ -49,6 +58,16 @@ public partial class TicketEntryUserControl : UserControl
     public void Initialize(ApplicationDbContext context)
     {
         _context = context;
+
+        // Populate Requester dropdown
+        var employees = context.Employees
+            .OrderBy(emp => emp.FullName)
+            .Select(emp => new EmployeeItem { Id = emp.Id, Name = emp.FullName })
+            .ToList();
+        cmbRequester.DataSource = employees;
+        cmbRequester.DisplayMember = "Name";
+        cmbRequester.ValueMember = "Id";
+        cmbRequester.SelectedIndex = -1;
 
         // Populate Categories and Priorities
         cmbCategory.DataSource = Enum.GetValues(typeof(TicketCategory));
@@ -109,8 +128,14 @@ public partial class TicketEntryUserControl : UserControl
             return;
         }
 
+        if (cmbRequester.SelectedItem is not EmployeeItem selectedEmployee)
+        {
+            MessageBox.Show("Please select the requesting employee.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+
         // 2. Create the Ticket Object
-        var requester = _context.Employees.Find(1);
+        var requester = _context.Employees.Find(selectedEmployee.Id);
         var newTicket = new Ticket
         {
             Id = _context.Tickets.Count > 0 ? _context.Tickets.Max(t => t.Id) + 1 : 1,
@@ -118,7 +143,7 @@ public partial class TicketEntryUserControl : UserControl
             Description = rtbDescription.Text.Trim(),
             Category = (TicketCategory)cmbCategory.SelectedItem,
             Priority = (TicketPriority)cmbPriority.SelectedItem!,
-            RequesterEmployeeId = 1,
+            RequesterEmployeeId = selectedEmployee.Id,
             RequesterEmployee = requester!,
             Status = TicketStatus.Open,
             CreatedAt = DateTime.UtcNow

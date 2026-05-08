@@ -5,8 +5,10 @@ partial class TicketEntryUserControl
     private System.ComponentModel.IContainer components = null;
 
     private System.Windows.Forms.TextBox txtTitle;
+    private System.Windows.Forms.ComboBox cmbRequester;
     private System.Windows.Forms.ComboBox cmbCategory;
     private System.Windows.Forms.ComboBox cmbPriority;
+    private System.Windows.Forms.Label lblRequester;
     private System.Windows.Forms.Label lblPriority;
     private System.Windows.Forms.RichTextBox rtbDescription;
     private System.Windows.Forms.Button btnSubmit;
@@ -37,6 +39,8 @@ partial class TicketEntryUserControl
     private void InitializeComponent()
     {
         txtTitle = new TextBox();
+        cmbRequester = new ComboBox();
+        lblRequester = new Label();
         cmbCategory = new ComboBox();
         cmbPriority = new ComboBox();
         lblPriority = new Label();
@@ -79,13 +83,36 @@ partial class TicketEntryUserControl
         txtTitle.Size = new Size(312, 31);
         txtTitle.TabIndex = 1;
         // 
+        // lblRequester
+        // 
+        lblRequester.AutoSize = true;
+        lblRequester.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+        lblRequester.ForeColor = Color.FromArgb(120, 130, 148);
+        lblRequester.Location = new Point(0, 68);
+        lblRequester.Name = "lblRequester";
+        lblRequester.Size = new Size(100, 20);
+        lblRequester.TabIndex = 20;
+        lblRequester.Text = "Requested By";
+        // 
+        // cmbRequester
+        // 
+        cmbRequester.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        cmbRequester.BackColor = Color.FromArgb(248, 249, 251);
+        cmbRequester.DropDownStyle = ComboBoxStyle.DropDownList;
+        cmbRequester.FlatStyle = FlatStyle.Flat;
+        cmbRequester.Font = new Font("Segoe UI", 10.5F);
+        cmbRequester.Location = new Point(0, 92);
+        cmbRequester.Name = "cmbRequester";
+        cmbRequester.Size = new Size(312, 31);
+        cmbRequester.TabIndex = 21;
+        // 
         // cmbCategory
         // 
         cmbCategory.BackColor = Color.FromArgb(248, 249, 251);
         cmbCategory.DropDownStyle = ComboBoxStyle.DropDownList;
         cmbCategory.FlatStyle = FlatStyle.Flat;
         cmbCategory.Font = new Font("Segoe UI", 10.5F);
-        cmbCategory.Location = new Point(0, 104);
+        cmbCategory.Location = new Point(0, 180);
         cmbCategory.Name = "cmbCategory";
         cmbCategory.Size = new Size(169, 31);
         cmbCategory.TabIndex = 3;
@@ -96,7 +123,7 @@ partial class TicketEntryUserControl
         cmbPriority.DropDownStyle = ComboBoxStyle.DropDownList;
         cmbPriority.FlatStyle = FlatStyle.Flat;
         cmbPriority.Font = new Font("Segoe UI", 10.5F);
-        cmbPriority.Location = new Point(193, 104);
+        cmbPriority.Location = new Point(193, 180);
         cmbPriority.Name = "cmbPriority";
         cmbPriority.Size = new Size(128, 31);
         cmbPriority.TabIndex = 5;
@@ -106,7 +133,7 @@ partial class TicketEntryUserControl
         lblPriority.AutoSize = true;
         lblPriority.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
         lblPriority.ForeColor = Color.FromArgb(120, 130, 148);
-        lblPriority.Location = new Point(193, 80);
+        lblPriority.Location = new Point(193, 156);
         lblPriority.Name = "lblPriority";
         lblPriority.Size = new Size(61, 20);
         lblPriority.TabIndex = 4;
@@ -200,6 +227,8 @@ partial class TicketEntryUserControl
         contentLeft.BackColor = Color.Transparent;
         contentLeft.Controls.Add(lblTitle);
         contentLeft.Controls.Add(txtTitle);
+        contentLeft.Controls.Add(lblRequester);
+        contentLeft.Controls.Add(cmbRequester);
         contentLeft.Controls.Add(lblCategory);
         contentLeft.Controls.Add(cmbCategory);
         contentLeft.Controls.Add(lblPriority);
@@ -229,7 +258,7 @@ partial class TicketEntryUserControl
         lblCategory.AutoSize = true;
         lblCategory.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
         lblCategory.ForeColor = Color.FromArgb(120, 130, 148);
-        lblCategory.Location = new Point(0, 80);
+        lblCategory.Location = new Point(0, 156);
         lblCategory.Name = "lblCategory";
         lblCategory.Size = new Size(73, 20);
         lblCategory.TabIndex = 2;
@@ -240,7 +269,7 @@ partial class TicketEntryUserControl
         lblDescription.AutoSize = true;
         lblDescription.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
         lblDescription.ForeColor = Color.FromArgb(120, 130, 148);
-        lblDescription.Location = new Point(0, 160);
+        lblDescription.Location = new Point(0, 236);
         lblDescription.Name = "lblDescription";
         lblDescription.Size = new Size(89, 20);
         lblDescription.TabIndex = 6;
@@ -251,10 +280,10 @@ partial class TicketEntryUserControl
         rtbWrapper.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
         rtbWrapper.BackColor = Color.FromArgb(248, 249, 251);
         rtbWrapper.Controls.Add(rtbDescription);
-        rtbWrapper.Location = new Point(0, 184);
+        rtbWrapper.Location = new Point(0, 260);
         rtbWrapper.Name = "rtbWrapper";
         rtbWrapper.Padding = new Padding(8);
-        rtbWrapper.Size = new Size(312, 324);
+        rtbWrapper.Size = new Size(312, 248);
         rtbWrapper.TabIndex = 7;
         rtbWrapper.Paint += DrawCardBorder;
         // 

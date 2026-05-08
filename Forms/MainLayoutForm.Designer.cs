@@ -11,9 +11,6 @@ partial class MainLayoutForm
     private System.Windows.Forms.Label lblLogo;
     private System.Windows.Forms.Label lblLogoSub;
     private System.Windows.Forms.Panel pnlDot;
-    private System.Windows.Forms.Button btnCreateTicket;
-    private System.Windows.Forms.Panel pnlCreateWrapper;
-    private System.Windows.Forms.Panel pnlDivider;
     private System.Windows.Forms.Label lblNavSection;
     private System.Windows.Forms.Button btnNavDashboard;
     private System.Windows.Forms.Button btnNavInventory;
@@ -41,9 +38,6 @@ partial class MainLayoutForm
         this.lblLogo = new System.Windows.Forms.Label();
         this.lblLogoSub = new System.Windows.Forms.Label();
         this.pnlDot = new System.Windows.Forms.Panel();
-        this.btnCreateTicket = new System.Windows.Forms.Button();
-        this.pnlCreateWrapper = new System.Windows.Forms.Panel();
-        this.pnlDivider = new System.Windows.Forms.Panel();
         this.lblNavSection = new System.Windows.Forms.Label();
         this.btnNavDashboard = new System.Windows.Forms.Button();
         this.btnNavInventory = new System.Windows.Forms.Button();
@@ -56,7 +50,6 @@ partial class MainLayoutForm
         this.pnlSidebar.SuspendLayout();
         this.flpNavButtons.SuspendLayout();
         this.pnlLogoArea.SuspendLayout();
-        this.pnlCreateWrapper.SuspendLayout();
         this.SuspendLayout();
 
         // 
@@ -72,8 +65,7 @@ partial class MainLayoutForm
         this.pnlSidebar.Width = 250;
         this.pnlSidebar.BackColor = System.Drawing.Color.White;
         this.pnlSidebar.Controls.Add(this.flpNavButtons);
-        this.pnlSidebar.Controls.Add(this.pnlCreateWrapper);
-        this.pnlSidebar.Controls.Add(this.pnlDivider);
+        this.pnlSidebar.Controls.Add(this.btnNavLogout);
         this.pnlSidebar.Controls.Add(this.pnlLogoArea);
 
         // 
@@ -112,35 +104,7 @@ partial class MainLayoutForm
         this.pnlDot.Location = new System.Drawing.Point(20, 32);
         this.pnlDot.Size = new System.Drawing.Size(10, 10);
 
-        // 
-        // pnlDivider
-        // 
-        this.pnlDivider.Dock = System.Windows.Forms.DockStyle.Top;
-        this.pnlDivider.Height = 1;
-        this.pnlDivider.BackColor = System.Drawing.Color.FromArgb(228, 232, 235);
 
-        // 
-        // pnlCreateWrapper
-        // 
-        this.pnlCreateWrapper.Dock = System.Windows.Forms.DockStyle.Top;
-        this.pnlCreateWrapper.Height = 62;
-        this.pnlCreateWrapper.BackColor = System.Drawing.Color.White;
-        this.pnlCreateWrapper.Padding = new System.Windows.Forms.Padding(18, 8, 18, 8);
-        this.pnlCreateWrapper.Controls.Add(this.btnCreateTicket);
-
-        // 
-        // btnCreateTicket
-        // 
-        this.btnCreateTicket.Text = "+ Create New Ticket";
-        this.btnCreateTicket.Dock = System.Windows.Forms.DockStyle.Fill;
-        this.btnCreateTicket.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-        this.btnCreateTicket.BackColor = System.Drawing.Color.FromArgb(0, 86, 179);
-        this.btnCreateTicket.ForeColor = System.Drawing.Color.White;
-        this.btnCreateTicket.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-        this.btnCreateTicket.FlatAppearance.BorderSize = 0;
-        this.btnCreateTicket.Cursor = System.Windows.Forms.Cursors.Hand;
-        this.btnCreateTicket.MouseEnter += new System.EventHandler(this.btnCreateTicket_MouseEnter);
-        this.btnCreateTicket.MouseLeave += new System.EventHandler(this.btnCreateTicket_MouseLeave);
 
         // 
         // flpNavButtons
@@ -158,7 +122,6 @@ partial class MainLayoutForm
         this.flpNavButtons.Controls.Add(this.btnNavTickets);
         this.flpNavButtons.Controls.Add(this.btnNavSettings);
         this.flpNavButtons.Controls.Add(this.btnNavAuditTrail);
-        this.flpNavButtons.Controls.Add(this.btnNavLogout);
 
         // 
         // lblNavSection
@@ -271,7 +234,8 @@ partial class MainLayoutForm
         // btnNavLogout
         // 
         this.btnNavLogout.Text = "  Log Out";
-        this.btnNavLogout.Size = new System.Drawing.Size(234, 55);
+        this.btnNavLogout.Dock = System.Windows.Forms.DockStyle.Bottom;
+        this.btnNavLogout.Height = 55;
         this.btnNavLogout.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
         this.btnNavLogout.ForeColor = System.Drawing.Color.FromArgb(220, 53, 69);
         this.btnNavLogout.BackColor = System.Drawing.Color.White;
@@ -279,8 +243,7 @@ partial class MainLayoutForm
         this.btnNavLogout.FlatAppearance.BorderSize = 0;
         this.btnNavLogout.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
         this.btnNavLogout.Cursor = System.Windows.Forms.Cursors.Hand;
-        this.btnNavLogout.Margin = new System.Windows.Forms.Padding(8, 40, 8, 2);
-        this.btnNavLogout.Padding = new System.Windows.Forms.Padding(4, 0, 0, 0);
+        this.btnNavLogout.Padding = new System.Windows.Forms.Padding(26, 0, 0, 0);
         this.btnNavLogout.Tag = "Log Out";
 
         // 
@@ -296,7 +259,6 @@ partial class MainLayoutForm
         this.Controls.Add(this.pnlSidebar);
 
         this.pnlLogoArea.ResumeLayout(false);
-        this.pnlCreateWrapper.ResumeLayout(false);
         this.flpNavButtons.ResumeLayout(false);
         this.pnlSidebar.ResumeLayout(false);
         this.ResumeLayout(false);
