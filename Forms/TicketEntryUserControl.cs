@@ -18,6 +18,25 @@ public partial class TicketEntryUserControl : UserControl
     public TicketEntryUserControl()
     {
         InitializeComponent();
+        this.contentLeft.Resize += ContentLeft_Resize;
+    }
+
+    private void ContentLeft_Resize(object? sender, EventArgs e)
+    {
+        if (txtTitle == null || cmbCategory == null || cmbPriority == null || lblPriority == null) return;
+        
+        int gap = 20;
+        int totalWidth = contentLeft.Width;
+        int halfWidth = (totalWidth - gap) / 2;
+        
+        if (halfWidth > 0)
+        {
+            cmbCategory.Width = halfWidth;
+            
+            lblPriority.Left = cmbCategory.Right + gap;
+            cmbPriority.Left = cmbCategory.Right + gap;
+            cmbPriority.Width = halfWidth;
+        }
     }
 
     private void DrawCardBorder(object? sender, PaintEventArgs e)

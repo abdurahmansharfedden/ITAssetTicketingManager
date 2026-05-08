@@ -126,9 +126,10 @@ public partial class InventoryUserControl : UserControl
 
     public void LoadData(ApplicationDbContext context)
     {
+        // Build an empId → name lookup (Include is a no-op in the in-memory layer)
+        var empLookup = context.Employees.ToDictionary(e => e.Id, e => e.FullName);
+
         var rows = context.Assets
-            .AsNoTracking()
-            .Include(a => a.AssignedEmployee)
             .OrderBy(a => a.Id)
             .Select(a => new
             {
@@ -137,7 +138,9 @@ public partial class InventoryUserControl : UserControl
                 Device       = a.MakeModel,
                 Category     = a.Category.ToString(),
                 Status       = a.Status.ToString(),
-                AssignedTo   = a.AssignedEmployee != null ? a.AssignedEmployee.FullName : "Unassigned",
+                AssignedTo   = a.AssignedEmployeeId.HasValue && empLookup.TryGetValue(a.AssignedEmployeeId.Value, out var empName)
+                                 ? empName
+                                 : "Unassigned",
             })
             .ToList();
 
@@ -189,52 +192,8 @@ public partial class InventoryUserControl : UserControl
         }
     }
 
-    private void btnExport_Click(object? sender, EventArgs e)
-    {
-        try
-        {
-            using var ctx = DbContextFactory.Create();
-            var allAssets = ctx.Assets.Include(a => a.AssignedEmployee).ToList();
-
-            if (allAssets.Count == 0)
-            {
-                MessageBox.Show("No assets available to export.", "Export Aborted", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return;
-            }
-
-            var csv = new System.Text.StringBuilder();
-            csv.AppendLine("Asset ID,Device Make/Model,Category,Status,Assigned Employee,Export Date");
-
-            foreach (var asset in allAssets)
-            {
-                string employeeName = asset.AssignedEmployee != null ? asset.AssignedEmployee.FullName : "Unassigned";
-                string model = $"\"{asset.MakeModel}\"";
-                csv.AppendLine($"{asset.AssetTag},{model},{asset.Category},{asset.Status},{employeeName},{DateTime.UtcNow:yyyy-MM-dd}");
-            }
-
-            using var sfd = new SaveFileDialog
-            {
-                Filter = "CSV Files (*.csv)|*.csv",
-                FileName = $"IT_Infrastructure_Audit_{DateTime.Now:yyyyMMdd}.csv",
-                Title = "Export Executive Report"
-            };
-
-            if (sfd.ShowDialog() == DialogResult.OK)
-            {
-                System.IO.File.WriteAllText(sfd.FileName, csv.ToString());
-                MessageBox.Show($"Executive Report successfully exported to:\n{sfd.FileName}", "Export Complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-        }
-        catch (Exception ex)
-        {
-            MessageBox.Show($"Error generating report: {ex.Message}", "Export Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-        }
-    }
-
     private void btnAdd_MouseEnter(object? sender, EventArgs e) => btnAdd.BackColor = ColAccentHover;
     private void btnAdd_MouseLeave(object? sender, EventArgs e) => btnAdd.BackColor = ColAccent;
-    private void btnFilters_MouseEnter(object? sender, EventArgs e) => btnFilters.BackColor = ColRowSelect;
-    private void btnFilters_MouseLeave(object? sender, EventArgs e) => btnFilters.BackColor = Color.FromArgb(240, 244, 250);
 
     private void pnlHeader_Paint(object? sender, PaintEventArgs e)
     {

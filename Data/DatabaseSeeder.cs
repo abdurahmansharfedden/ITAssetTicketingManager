@@ -27,7 +27,7 @@ public static class DatabaseSeeder
             Id           = 1,
             Username     = "admin",
             PasswordHash = BCrypt.Net.BCrypt.HashPassword("password"),
-            FullName     = "Alex Morgan",
+            FullName     = "Abdurahman",
             Role         = StaffRole.Admin,
         };
 
@@ -36,11 +36,20 @@ public static class DatabaseSeeder
             Id           = 2,
             Username     = "helpdesk",
             PasswordHash = BCrypt.Net.BCrypt.HashPassword("password"),
-            FullName     = "Jordan Riley",
+            FullName     = "Zeyn",
             Role         = StaffRole.SoftwareSpecialist,
         };
 
-        context.Staff.AddRange(adminStaff, helpdeskStaff);
+        var NetworkEng = new Staff
+        {
+            Id = 3,
+            Username = "network",
+            PasswordHash = BCrypt.Net.BCrypt.HashPassword("password"),
+            FullName = "Anas",
+            Role = StaffRole.NetworkSpecialist,
+        };
+
+        context.Staff.AddRange(adminStaff, helpdeskStaff, NetworkEng);
 
         // ── 2. Employees ──────────────────────────────────────────────────────
         var emp1 = new Employee

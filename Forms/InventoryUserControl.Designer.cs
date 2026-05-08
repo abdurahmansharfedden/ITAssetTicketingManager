@@ -9,8 +9,6 @@ partial class InventoryUserControl
     private System.Windows.Forms.Panel pnlRightContainer;
     private System.Windows.Forms.FlowLayoutPanel flow;
     private System.Windows.Forms.Button btnAdd;
-    private System.Windows.Forms.Button btnExport;
-    private System.Windows.Forms.Button btnFilters;
     private System.Windows.Forms.Panel searchPanel;
     private System.Windows.Forms.TextBox txtSearch;
     private System.Windows.Forms.Panel pnlGridWrapper;
@@ -36,8 +34,6 @@ partial class InventoryUserControl
         this.pnlRightContainer = new System.Windows.Forms.Panel();
         this.flow = new System.Windows.Forms.FlowLayoutPanel();
         this.btnAdd = new System.Windows.Forms.Button();
-        this.btnExport = new System.Windows.Forms.Button();
-        this.btnFilters = new System.Windows.Forms.Button();
         this.searchPanel = new System.Windows.Forms.Panel();
         this.txtSearch = new System.Windows.Forms.TextBox();
         this.pnlGridWrapper = new System.Windows.Forms.Panel();
@@ -96,8 +92,6 @@ partial class InventoryUserControl
         this.flow.BackColor = System.Drawing.Color.Transparent;
         this.flow.Padding = new System.Windows.Forms.Padding(0, 16, 0, 0);
         this.flow.Controls.Add(this.btnAdd);
-        this.flow.Controls.Add(this.btnExport);
-        this.flow.Controls.Add(this.btnFilters);
         this.flow.Controls.Add(this.searchPanel);
 
         // 
@@ -118,39 +112,7 @@ partial class InventoryUserControl
         this.btnAdd.MouseEnter += new System.EventHandler(this.btnAdd_MouseEnter);
         this.btnAdd.MouseLeave += new System.EventHandler(this.btnAdd_MouseLeave);
 
-        // 
-        // btnExport
-        // 
-        this.btnExport.Text = "⬇  Export CSV";
-        this.btnExport.Name = "BtnExportCSV";
-        this.btnExport.Width = 130;
-        this.btnExport.Height = 36;
-        this.btnExport.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-        this.btnExport.ForeColor = System.Drawing.Color.White;
-        this.btnExport.BackColor = System.Drawing.Color.FromArgb(40, 167, 69);
-        this.btnExport.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-        this.btnExport.FlatAppearance.BorderSize = 0;
-        this.btnExport.Cursor = System.Windows.Forms.Cursors.Hand;
-        this.btnExport.Margin = new System.Windows.Forms.Padding(6, 0, 0, 0);
-        this.btnExport.Click += new System.EventHandler(this.btnExport_Click);
 
-        // 
-        // btnFilters
-        // 
-        this.btnFilters.Text = "⚙  Filters";
-        this.btnFilters.Name = "BtnFilters";
-        this.btnFilters.Width = 100;
-        this.btnFilters.Height = 36;
-        this.btnFilters.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-        this.btnFilters.ForeColor = System.Drawing.Color.FromArgb(0, 86, 179);
-        this.btnFilters.BackColor = System.Drawing.Color.FromArgb(240, 244, 250);
-        this.btnFilters.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-        this.btnFilters.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(228, 232, 235);
-        this.btnFilters.FlatAppearance.BorderSize = 1;
-        this.btnFilters.Cursor = System.Windows.Forms.Cursors.Hand;
-        this.btnFilters.Margin = new System.Windows.Forms.Padding(6, 0, 0, 0);
-        this.btnFilters.MouseEnter += new System.EventHandler(this.btnFilters_MouseEnter);
-        this.btnFilters.MouseLeave += new System.EventHandler(this.btnFilters_MouseLeave);
 
         // 
         // searchPanel

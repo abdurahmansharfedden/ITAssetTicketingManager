@@ -34,11 +34,11 @@ public partial class AuditTrailUserControl : UserControl
             {
                 l.Id,
                 Timestamp = l.Timestamp.ToLocalTime(),
-                Asset = l.Asset.AssetTag,
+                Asset = l.Asset != null ? l.Asset.AssetTag : "Unknown",
                 Action = l.ActionType,
                 Previous = l.PreviousState,
                 New = l.NewState,
-                User = l.PerformedByStaff.FullName,
+                User = l.PerformedByStaff != null ? l.PerformedByStaff.FullName : "System",
                 Note = l.SystemNote
             })
             .ToList();
@@ -68,11 +68,11 @@ public partial class AuditTrailUserControl : UserControl
             {
                 l.Id,
                 Timestamp = l.Timestamp.ToLocalTime(),
-                Ticket = l.Ticket.Title,
+                Ticket = l.Ticket != null ? l.Ticket.Title : "Unknown",
                 Action = l.ActionType,
                 Previous = l.PreviousState,
                 New = l.NewState,
-                User = l.PerformedByStaff.FullName,
+                User = l.PerformedByStaff != null ? l.PerformedByStaff.FullName : "System",
                 Note = l.SystemNote
             })
             .ToList();

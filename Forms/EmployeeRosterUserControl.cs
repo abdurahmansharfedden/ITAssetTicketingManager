@@ -119,10 +119,18 @@ public partial class EmployeeRosterUserControl : UserControl
 
     public void LoadData(ApplicationDbContext context)
     {
+        // Build lookup dictionaries (Include is a no-op in the in-memory layer)
+        var deviceCounts = context.Assets
+            .Where(a => a.AssignedEmployeeId.HasValue)
+            .GroupBy(a => a.AssignedEmployeeId!.Value)
+            .ToDictionary(g => g.Key, g => g.Count());
+
+        var activeTicketCounts = context.Tickets
+            .Where(t => t.Status != TicketStatus.Resolved)
+            .GroupBy(t => t.RequesterEmployeeId)
+            .ToDictionary(g => g.Key, g => g.Count());
+
         var rows = context.Employees
-            .AsNoTracking()
-            .Include(e => e.AssignedAssets)
-            .Include(e => e.SubmittedTickets)
             .OrderBy(e => e.FullName)
             .Select(e => new
             {
@@ -130,8 +138,8 @@ public partial class EmployeeRosterUserControl : UserControl
                 Name           = e.FullName,
                 Department     = e.Department,
                 Email          = e.Email,
-                Devices        = e.AssignedAssets.Count,
-                ActiveTickets  = e.SubmittedTickets.Count(t => t.Status != TicketStatus.Resolved),
+                Devices        = deviceCounts.TryGetValue(e.Id, out var dc) ? dc : 0,
+                ActiveTickets  = activeTicketCounts.TryGetValue(e.Id, out var tc) ? tc : 0,
             })
             .ToList();
 

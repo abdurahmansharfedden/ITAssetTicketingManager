@@ -101,9 +101,10 @@ public partial class AssetDetailsForm : Form
 
     private void LoadHistory()
     {
+        // Build a staffId → name lookup (Include is a no-op in the in-memory layer)
+        var staffLookup = _context.Staff.ToDictionary(s => s.Id, s => s.FullName);
+
         var logs = _context.AssetLogs
-            .AsNoTracking()
-            .Include(l => l.PerformedByStaff)
             .Where(l => l.AssetId == _assetId)
             .OrderByDescending(l => l.Timestamp)
             .Select(l => new
@@ -112,7 +113,7 @@ public partial class AssetDetailsForm : Form
                 ActionType    = l.ActionType,
                 PreviousState = l.PreviousState ?? "-",
                 NewState      = l.NewState ?? "-",
-                PerformedBy   = l.PerformedByStaff.FullName
+                PerformedBy   = staffLookup.TryGetValue(l.PerformedByStaffId, out var name) ? name : "System"
             })
             .ToList();
 
@@ -146,18 +147,24 @@ public partial class AssetDetailsForm : Form
         {
             string prevName = _asset.AssignedEmployee?.FullName ?? "Unassigned";
             
-            _asset.AssignedEmployeeId = newEmpId;
             hasChanges = true;
 
             string newName = "Unassigned";
+            Employee? newEmp = null;
             if (newEmpId.HasValue)
             {
-                var emp = _context.Employees.Find(newEmpId.Value);
-                if (emp != null) newName = emp.FullName;
+                newEmp = _context.Employees.Find(newEmpId.Value);
+                if (newEmp != null) newName = newEmp.FullName;
             }
+
+            // Update both the FK and the navigation property so the
+            // in-memory object graph stays consistent for grid reloads.
+            _asset.AssignedEmployeeId = newEmpId;
+            _asset.AssignedEmployee   = newEmp;
 
             var log = new AssetHistoryLog
             {
+                Id                 = _context.AssetLogs.Count + 1,
                 AssetId            = _asset.Id,
                 PerformedByStaffId = _currentUserId,
                 Timestamp          = DateTime.UtcNow,

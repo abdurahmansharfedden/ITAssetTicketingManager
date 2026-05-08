@@ -36,277 +36,312 @@ partial class TicketEntryUserControl
 
     private void InitializeComponent()
     {
-        this.txtTitle = new System.Windows.Forms.TextBox();
-        this.cmbCategory = new System.Windows.Forms.ComboBox();
-        this.cmbPriority = new System.Windows.Forms.ComboBox();
-        this.lblPriority = new System.Windows.Forms.Label();
-        this.rtbDescription = new System.Windows.Forms.RichTextBox();
-        this.btnSubmit = new System.Windows.Forms.Button();
-        this.flpSOPs = new System.Windows.Forms.FlowLayoutPanel();
-        this.split = new System.Windows.Forms.SplitContainer();
-        
-        this.cardLeft = new System.Windows.Forms.Panel();
-        this.lblHeaderLeft = new System.Windows.Forms.Label();
-        this.dividerLeft = new System.Windows.Forms.Panel();
-        this.contentLeft = new System.Windows.Forms.Panel();
-        this.lblTitle = new System.Windows.Forms.Label();
-        this.lblCategory = new System.Windows.Forms.Label();
-        this.lblDescription = new System.Windows.Forms.Label();
-        this.rtbWrapper = new System.Windows.Forms.Panel();
-        this.bottomWrapper = new System.Windows.Forms.Panel();
-        
-        this.cardRight = new System.Windows.Forms.Panel();
-        this.lblHeaderRight = new System.Windows.Forms.Label();
-        this.dividerRight = new System.Windows.Forms.Panel();
-
-        ((System.ComponentModel.ISupportInitialize)(this.split)).BeginInit();
-        this.split.Panel1.SuspendLayout();
-        this.split.Panel2.SuspendLayout();
-        this.split.SuspendLayout();
-        
-        this.cardLeft.SuspendLayout();
-        this.contentLeft.SuspendLayout();
-        this.rtbWrapper.SuspendLayout();
-        this.bottomWrapper.SuspendLayout();
-        
-        this.cardRight.SuspendLayout();
-        this.SuspendLayout();
-
-        // 
-        // split
-        // 
-        this.split.Dock = System.Windows.Forms.DockStyle.Fill;
-        this.split.Orientation = System.Windows.Forms.Orientation.Vertical;
-        this.split.SplitterWidth = 8;
-        this.split.BackColor = System.Drawing.Color.FromArgb(244, 247, 246);
-        this.split.IsSplitterFixed = false;
-        this.split.HandleCreated += new System.EventHandler(this.split_HandleCreated);
-        
-        this.split.Panel1.BackColor = System.Drawing.Color.FromArgb(244, 247, 246);
-        this.split.Panel2.BackColor = System.Drawing.Color.FromArgb(244, 247, 246);
-        this.split.Panel1.Padding = new System.Windows.Forms.Padding(32, 32, 16, 32);
-        this.split.Panel2.Padding = new System.Windows.Forms.Padding(16, 32, 32, 32);
-        
-        this.split.Panel1.Controls.Add(this.cardLeft);
-        this.split.Panel2.Controls.Add(this.cardRight);
-
-        // 
-        // cardLeft
-        // 
-        this.cardLeft.Dock = System.Windows.Forms.DockStyle.Fill;
-        this.cardLeft.BackColor = System.Drawing.Color.White;
-        this.cardLeft.Padding = new System.Windows.Forms.Padding(32);
-        this.cardLeft.Paint += new System.Windows.Forms.PaintEventHandler(this.DrawCardBorder);
-        this.cardLeft.Controls.Add(this.contentLeft);
-        this.cardLeft.Controls.Add(this.dividerLeft);
-        this.cardLeft.Controls.Add(this.lblHeaderLeft);
-        this.cardLeft.Controls.Add(this.bottomWrapper);
-
-        // 
-        // lblHeaderLeft
-        // 
-        this.lblHeaderLeft.Text = "Create Support Ticket";
-        this.lblHeaderLeft.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-        this.lblHeaderLeft.ForeColor = System.Drawing.Color.FromArgb(22, 32, 56);
-        this.lblHeaderLeft.AutoSize = false;
-        this.lblHeaderLeft.Dock = System.Windows.Forms.DockStyle.Top;
-        this.lblHeaderLeft.Height = 50;
-        this.lblHeaderLeft.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
-
-        // 
-        // dividerLeft
-        // 
-        this.dividerLeft.Dock = System.Windows.Forms.DockStyle.Top;
-        this.dividerLeft.Height = 24;
-        this.dividerLeft.BackColor = System.Drawing.Color.Transparent;
-
-        // 
-        // contentLeft
-        // 
-        this.contentLeft.Dock = System.Windows.Forms.DockStyle.Fill;
-        this.contentLeft.BackColor = System.Drawing.Color.Transparent;
-        this.contentLeft.Padding = new System.Windows.Forms.Padding(0, 10, 0, 0);
-        this.contentLeft.Controls.Add(this.lblTitle);
-        this.contentLeft.Controls.Add(this.txtTitle);
-        this.contentLeft.Controls.Add(this.lblCategory);
-        this.contentLeft.Controls.Add(this.cmbCategory);
-        this.contentLeft.Controls.Add(this.lblPriority);
-        this.contentLeft.Controls.Add(this.cmbPriority);
-        this.contentLeft.Controls.Add(this.lblDescription);
-        this.contentLeft.Controls.Add(this.rtbWrapper);
-
-        // 
-        // lblTitle
-        // 
-        this.lblTitle.Text = "Ticket Title";
-        this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-        this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(120, 130, 148);
-        this.lblTitle.AutoSize = true;
-        this.lblTitle.Location = new System.Drawing.Point(0, 0);
-
+        txtTitle = new TextBox();
+        cmbCategory = new ComboBox();
+        cmbPriority = new ComboBox();
+        lblPriority = new Label();
+        rtbDescription = new RichTextBox();
+        btnSubmit = new Button();
+        flpSOPs = new FlowLayoutPanel();
+        split = new SplitContainer();
+        cardLeft = new Panel();
+        contentLeft = new Panel();
+        lblTitle = new Label();
+        lblCategory = new Label();
+        lblDescription = new Label();
+        rtbWrapper = new Panel();
+        dividerLeft = new Panel();
+        lblHeaderLeft = new Label();
+        bottomWrapper = new Panel();
+        cardRight = new Panel();
+        dividerRight = new Panel();
+        lblHeaderRight = new Label();
+        ((System.ComponentModel.ISupportInitialize)split).BeginInit();
+        split.Panel1.SuspendLayout();
+        split.Panel2.SuspendLayout();
+        split.SuspendLayout();
+        cardLeft.SuspendLayout();
+        contentLeft.SuspendLayout();
+        rtbWrapper.SuspendLayout();
+        bottomWrapper.SuspendLayout();
+        cardRight.SuspendLayout();
+        SuspendLayout();
         // 
         // txtTitle
         // 
-        this.txtTitle.Location = new System.Drawing.Point(0, 24);
-        this.txtTitle.Size = new System.Drawing.Size(500, 34);
-        this.txtTitle.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-        this.txtTitle.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-        this.txtTitle.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-        this.txtTitle.BackColor = System.Drawing.Color.FromArgb(248, 249, 251);
-        this.txtTitle.ForeColor = System.Drawing.Color.FromArgb(22, 32, 56);
-
-        // 
-        // lblCategory
-        // 
-        this.lblCategory.Text = "Category";
-        this.lblCategory.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-        this.lblCategory.ForeColor = System.Drawing.Color.FromArgb(120, 130, 148);
-        this.lblCategory.AutoSize = true;
-        this.lblCategory.Location = new System.Drawing.Point(0, 80);
-
+        txtTitle.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        txtTitle.BackColor = Color.FromArgb(248, 249, 251);
+        txtTitle.BorderStyle = BorderStyle.FixedSingle;
+        txtTitle.Font = new Font("Segoe UI", 10.5F);
+        txtTitle.ForeColor = Color.FromArgb(22, 32, 56);
+        txtTitle.Location = new Point(0, 24);
+        txtTitle.Name = "txtTitle";
+        txtTitle.Size = new Size(312, 31);
+        txtTitle.TabIndex = 1;
         // 
         // cmbCategory
         // 
-        this.cmbCategory.Location = new System.Drawing.Point(0, 104);
-        this.cmbCategory.Size = new System.Drawing.Size(240, 34);
-        this.cmbCategory.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-        this.cmbCategory.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-        this.cmbCategory.BackColor = System.Drawing.Color.FromArgb(248, 249, 251);
-        this.cmbCategory.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-
-        // 
-        // lblPriority
-        // 
-        this.lblPriority.Text = "Priority";
-        this.lblPriority.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-        this.lblPriority.ForeColor = System.Drawing.Color.FromArgb(120, 130, 148);
-        this.lblPriority.AutoSize = true;
-        this.lblPriority.Location = new System.Drawing.Point(260, 80);
-
+        cmbCategory.BackColor = Color.FromArgb(248, 249, 251);
+        cmbCategory.DropDownStyle = ComboBoxStyle.DropDownList;
+        cmbCategory.FlatStyle = FlatStyle.Flat;
+        cmbCategory.Font = new Font("Segoe UI", 10.5F);
+        cmbCategory.Location = new Point(0, 104);
+        cmbCategory.Name = "cmbCategory";
+        cmbCategory.Size = new Size(169, 31);
+        cmbCategory.TabIndex = 3;
         // 
         // cmbPriority
         // 
-        this.cmbPriority.Location = new System.Drawing.Point(260, 104);
-        this.cmbPriority.Size = new System.Drawing.Size(240, 34);
-        this.cmbPriority.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-        this.cmbPriority.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-        this.cmbPriority.BackColor = System.Drawing.Color.FromArgb(248, 249, 251);
-        this.cmbPriority.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-
+        cmbPriority.BackColor = Color.FromArgb(248, 249, 251);
+        cmbPriority.DropDownStyle = ComboBoxStyle.DropDownList;
+        cmbPriority.FlatStyle = FlatStyle.Flat;
+        cmbPriority.Font = new Font("Segoe UI", 10.5F);
+        cmbPriority.Location = new Point(193, 104);
+        cmbPriority.Name = "cmbPriority";
+        cmbPriority.Size = new Size(128, 31);
+        cmbPriority.TabIndex = 5;
         // 
-        // lblDescription
+        // lblPriority
         // 
-        this.lblDescription.Text = "Description";
-        this.lblDescription.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-        this.lblDescription.ForeColor = System.Drawing.Color.FromArgb(120, 130, 148);
-        this.lblDescription.AutoSize = true;
-        this.lblDescription.Location = new System.Drawing.Point(0, 160);
-
-        // 
-        // rtbWrapper
-        // 
-        this.rtbWrapper.Location = new System.Drawing.Point(0, 184);
-        this.rtbWrapper.Size = new System.Drawing.Size(500, 200);
-        this.rtbWrapper.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right | System.Windows.Forms.AnchorStyles.Bottom;
-        this.rtbWrapper.BackColor = System.Drawing.Color.FromArgb(248, 249, 251);
-        this.rtbWrapper.Padding = new System.Windows.Forms.Padding(8);
-        this.rtbWrapper.Paint += new System.Windows.Forms.PaintEventHandler(this.DrawCardBorder);
-        this.rtbWrapper.Controls.Add(this.rtbDescription);
-
+        lblPriority.AutoSize = true;
+        lblPriority.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+        lblPriority.ForeColor = Color.FromArgb(120, 130, 148);
+        lblPriority.Location = new Point(193, 80);
+        lblPriority.Name = "lblPriority";
+        lblPriority.Size = new Size(61, 20);
+        lblPriority.TabIndex = 4;
+        lblPriority.Text = "Priority";
         // 
         // rtbDescription
         // 
-        this.rtbDescription.Dock = System.Windows.Forms.DockStyle.Fill;
-        this.rtbDescription.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-        this.rtbDescription.BorderStyle = System.Windows.Forms.BorderStyle.None;
-        this.rtbDescription.BackColor = System.Drawing.Color.FromArgb(248, 249, 251);
-
-        // 
-        // bottomWrapper
-        // 
-        this.bottomWrapper.Dock = System.Windows.Forms.DockStyle.Bottom;
-        this.bottomWrapper.Height = 66;
-        this.bottomWrapper.BackColor = System.Drawing.Color.Transparent;
-        this.bottomWrapper.Padding = new System.Windows.Forms.Padding(0, 24, 0, 0);
-        this.bottomWrapper.Controls.Add(this.btnSubmit);
-
+        rtbDescription.BackColor = Color.FromArgb(248, 249, 251);
+        rtbDescription.BorderStyle = BorderStyle.None;
+        rtbDescription.Dock = DockStyle.Fill;
+        rtbDescription.Font = new Font("Segoe UI", 10.5F);
+        rtbDescription.Location = new Point(8, 8);
+        rtbDescription.Name = "rtbDescription";
+        rtbDescription.Size = new Size(596, 308);
+        rtbDescription.TabIndex = 0;
+        rtbDescription.Text = "";
         // 
         // btnSubmit
         // 
-        this.btnSubmit.Text = "Submit Ticket";
-        this.btnSubmit.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-        this.btnSubmit.ForeColor = System.Drawing.Color.White;
-        this.btnSubmit.BackColor = System.Drawing.Color.FromArgb(0, 86, 179);
-        this.btnSubmit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-        this.btnSubmit.FlatAppearance.BorderSize = 0;
-        this.btnSubmit.Cursor = System.Windows.Forms.Cursors.Hand;
-        this.btnSubmit.Size = new System.Drawing.Size(160, 42);
-        this.btnSubmit.Dock = System.Windows.Forms.DockStyle.Bottom;
-        this.btnSubmit.Margin = new System.Windows.Forms.Padding(0, 24, 0, 0);
-        this.btnSubmit.Click += new System.EventHandler(this.OnSubmitClicked);
-        this.btnSubmit.MouseEnter += new System.EventHandler(this.btnSubmit_MouseEnter);
-        this.btnSubmit.MouseLeave += new System.EventHandler(this.btnSubmit_MouseLeave);
-
-        // 
-        // cardRight
-        // 
-        this.cardRight.Dock = System.Windows.Forms.DockStyle.Fill;
-        this.cardRight.BackColor = System.Drawing.Color.White;
-        this.cardRight.Padding = new System.Windows.Forms.Padding(24);
-        this.cardRight.Paint += new System.Windows.Forms.PaintEventHandler(this.DrawCardBorder);
-        this.cardRight.Controls.Add(this.flpSOPs);
-        this.cardRight.Controls.Add(this.dividerRight);
-        this.cardRight.Controls.Add(this.lblHeaderRight);
-
-        // 
-        // lblHeaderRight
-        // 
-        this.lblHeaderRight.Text = "Suggested Knowledge Base Articles";
-        this.lblHeaderRight.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-        this.lblHeaderRight.ForeColor = System.Drawing.Color.FromArgb(22, 32, 56);
-        this.lblHeaderRight.AutoSize = false;
-        this.lblHeaderRight.Dock = System.Windows.Forms.DockStyle.Top;
-        this.lblHeaderRight.Height = 40;
-        this.lblHeaderRight.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
-
-        // 
-        // dividerRight
-        // 
-        this.dividerRight.Dock = System.Windows.Forms.DockStyle.Top;
-        this.dividerRight.Height = 16;
-        this.dividerRight.BackColor = System.Drawing.Color.Transparent;
-
+        btnSubmit.BackColor = Color.FromArgb(0, 86, 179);
+        btnSubmit.Cursor = Cursors.Hand;
+        btnSubmit.Dock = DockStyle.Bottom;
+        btnSubmit.FlatAppearance.BorderSize = 0;
+        btnSubmit.FlatStyle = FlatStyle.Flat;
+        btnSubmit.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+        btnSubmit.ForeColor = Color.White;
+        btnSubmit.Location = new Point(0, 24);
+        btnSubmit.Margin = new Padding(0, 24, 0, 0);
+        btnSubmit.Name = "btnSubmit";
+        btnSubmit.Size = new Size(312, 42);
+        btnSubmit.TabIndex = 0;
+        btnSubmit.Text = "Submit Ticket";
+        btnSubmit.UseVisualStyleBackColor = false;
+        btnSubmit.Click += OnSubmitClicked;
+        btnSubmit.MouseEnter += btnSubmit_MouseEnter;
+        btnSubmit.MouseLeave += btnSubmit_MouseLeave;
         // 
         // flpSOPs
         // 
-        this.flpSOPs.Dock = System.Windows.Forms.DockStyle.Fill;
-        this.flpSOPs.AutoScroll = true;
-        this.flpSOPs.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
-        this.flpSOPs.WrapContents = false;
-        this.flpSOPs.BackColor = System.Drawing.Color.Transparent;
-
+        flpSOPs.AutoScroll = true;
+        flpSOPs.BackColor = Color.Transparent;
+        flpSOPs.Dock = DockStyle.Fill;
+        flpSOPs.FlowDirection = FlowDirection.TopDown;
+        flpSOPs.Location = new Point(24, 80);
+        flpSOPs.Name = "flpSOPs";
+        flpSOPs.Size = new Size(803, 324);
+        flpSOPs.TabIndex = 0;
+        flpSOPs.WrapContents = false;
+        // 
+        // split
+        // 
+        split.BackColor = Color.FromArgb(244, 247, 246);
+        split.Dock = DockStyle.Fill;
+        split.Location = new Point(0, 0);
+        split.Name = "split";
+        // 
+        // split.Panel1
+        // 
+        split.Panel1.BackColor = Color.FromArgb(244, 247, 246);
+        split.Panel1.Controls.Add(cardLeft);
+        split.Panel1.Padding = new Padding(32, 32, 16, 32);
+        // 
+        // split.Panel2
+        // 
+        split.Panel2.BackColor = Color.FromArgb(244, 247, 246);
+        split.Panel2.Controls.Add(cardRight);
+        split.Panel2.Padding = new Padding(16, 32, 32, 32);
+        split.Size = new Size(1331, 492);
+        split.SplitterDistance = 424;
+        split.SplitterWidth = 8;
+        split.TabIndex = 0;
+        split.HandleCreated += split_HandleCreated;
+        // 
+        // cardLeft
+        // 
+        cardLeft.BackColor = Color.White;
+        cardLeft.Controls.Add(contentLeft);
+        cardLeft.Controls.Add(dividerLeft);
+        cardLeft.Controls.Add(lblHeaderLeft);
+        cardLeft.Controls.Add(bottomWrapper);
+        cardLeft.Dock = DockStyle.Fill;
+        cardLeft.Location = new Point(32, 32);
+        cardLeft.Name = "cardLeft";
+        cardLeft.Padding = new Padding(32);
+        cardLeft.Size = new Size(376, 428);
+        cardLeft.TabIndex = 0;
+        cardLeft.Paint += DrawCardBorder;
+        // 
+        // contentLeft
+        // 
+        contentLeft.BackColor = Color.Transparent;
+        contentLeft.Controls.Add(lblTitle);
+        contentLeft.Controls.Add(txtTitle);
+        contentLeft.Controls.Add(lblCategory);
+        contentLeft.Controls.Add(cmbCategory);
+        contentLeft.Controls.Add(lblPriority);
+        contentLeft.Controls.Add(cmbPriority);
+        contentLeft.Controls.Add(lblDescription);
+        contentLeft.Controls.Add(rtbWrapper);
+        contentLeft.Dock = DockStyle.Fill;
+        contentLeft.Location = new Point(32, 106);
+        contentLeft.Name = "contentLeft";
+        contentLeft.Padding = new Padding(0, 10, 0, 0);
+        contentLeft.Size = new Size(312, 224);
+        contentLeft.TabIndex = 0;
+        // 
+        // lblTitle
+        // 
+        lblTitle.AutoSize = true;
+        lblTitle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+        lblTitle.ForeColor = Color.FromArgb(120, 130, 148);
+        lblTitle.Location = new Point(0, 0);
+        lblTitle.Name = "lblTitle";
+        lblTitle.Size = new Size(86, 20);
+        lblTitle.TabIndex = 0;
+        lblTitle.Text = "Ticket Title";
+        // 
+        // lblCategory
+        // 
+        lblCategory.AutoSize = true;
+        lblCategory.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+        lblCategory.ForeColor = Color.FromArgb(120, 130, 148);
+        lblCategory.Location = new Point(0, 80);
+        lblCategory.Name = "lblCategory";
+        lblCategory.Size = new Size(73, 20);
+        lblCategory.TabIndex = 2;
+        lblCategory.Text = "Category";
+        // 
+        // lblDescription
+        // 
+        lblDescription.AutoSize = true;
+        lblDescription.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+        lblDescription.ForeColor = Color.FromArgb(120, 130, 148);
+        lblDescription.Location = new Point(0, 160);
+        lblDescription.Name = "lblDescription";
+        lblDescription.Size = new Size(89, 20);
+        lblDescription.TabIndex = 6;
+        lblDescription.Text = "Description";
+        // 
+        // rtbWrapper
+        // 
+        rtbWrapper.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+        rtbWrapper.BackColor = Color.FromArgb(248, 249, 251);
+        rtbWrapper.Controls.Add(rtbDescription);
+        rtbWrapper.Location = new Point(0, 184);
+        rtbWrapper.Name = "rtbWrapper";
+        rtbWrapper.Padding = new Padding(8);
+        rtbWrapper.Size = new Size(312, 324);
+        rtbWrapper.TabIndex = 7;
+        rtbWrapper.Paint += DrawCardBorder;
+        // 
+        // dividerLeft
+        // 
+        dividerLeft.BackColor = Color.Transparent;
+        dividerLeft.Dock = DockStyle.Top;
+        dividerLeft.Location = new Point(32, 82);
+        dividerLeft.Name = "dividerLeft";
+        dividerLeft.Size = new Size(312, 24);
+        dividerLeft.TabIndex = 1;
+        // 
+        // lblHeaderLeft
+        // 
+        lblHeaderLeft.Dock = DockStyle.Top;
+        lblHeaderLeft.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
+        lblHeaderLeft.ForeColor = Color.FromArgb(22, 32, 56);
+        lblHeaderLeft.Location = new Point(32, 32);
+        lblHeaderLeft.Name = "lblHeaderLeft";
+        lblHeaderLeft.Size = new Size(312, 50);
+        lblHeaderLeft.TabIndex = 2;
+        lblHeaderLeft.Text = "Create Support Ticket";
+        lblHeaderLeft.TextAlign = ContentAlignment.BottomLeft;
+        // 
+        // bottomWrapper
+        // 
+        bottomWrapper.BackColor = Color.Transparent;
+        bottomWrapper.Controls.Add(btnSubmit);
+        bottomWrapper.Dock = DockStyle.Bottom;
+        bottomWrapper.Location = new Point(32, 330);
+        bottomWrapper.Name = "bottomWrapper";
+        bottomWrapper.Padding = new Padding(0, 24, 0, 0);
+        bottomWrapper.Size = new Size(312, 66);
+        bottomWrapper.TabIndex = 3;
+        // 
+        // cardRight
+        // 
+        cardRight.BackColor = Color.White;
+        cardRight.Controls.Add(flpSOPs);
+        cardRight.Controls.Add(dividerRight);
+        cardRight.Controls.Add(lblHeaderRight);
+        cardRight.Dock = DockStyle.Fill;
+        cardRight.Location = new Point(16, 32);
+        cardRight.Name = "cardRight";
+        cardRight.Padding = new Padding(24);
+        cardRight.Size = new Size(851, 428);
+        cardRight.TabIndex = 0;
+        cardRight.Paint += DrawCardBorder;
+        // 
+        // dividerRight
+        // 
+        dividerRight.BackColor = Color.Transparent;
+        dividerRight.Dock = DockStyle.Top;
+        dividerRight.Location = new Point(24, 64);
+        dividerRight.Name = "dividerRight";
+        dividerRight.Size = new Size(803, 16);
+        dividerRight.TabIndex = 1;
+        // 
+        // lblHeaderRight
+        // 
+        lblHeaderRight.Dock = DockStyle.Top;
+        lblHeaderRight.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+        lblHeaderRight.ForeColor = Color.FromArgb(22, 32, 56);
+        lblHeaderRight.Location = new Point(24, 24);
+        lblHeaderRight.Name = "lblHeaderRight";
+        lblHeaderRight.Size = new Size(803, 40);
+        lblHeaderRight.TabIndex = 2;
+        lblHeaderRight.Text = "Suggested Knowledge Base Articles";
+        lblHeaderRight.TextAlign = ContentAlignment.BottomLeft;
         // 
         // TicketEntryUserControl
         // 
-        this.Dock = System.Windows.Forms.DockStyle.Fill;
-        this.BackColor = System.Drawing.Color.FromArgb(244, 247, 246);
-        this.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-        
-        this.Controls.Add(this.split);
-
-        this.split.Panel1.ResumeLayout(false);
-        this.split.Panel2.ResumeLayout(false);
-        ((System.ComponentModel.ISupportInitialize)(this.split)).EndInit();
-        this.split.ResumeLayout(false);
-
-        this.cardLeft.ResumeLayout(false);
-        this.contentLeft.ResumeLayout(false);
-        this.contentLeft.PerformLayout();
-        this.rtbWrapper.ResumeLayout(false);
-        this.bottomWrapper.ResumeLayout(false);
-        
-        this.cardRight.ResumeLayout(false);
-
-        this.ResumeLayout(false);
+        BackColor = Color.FromArgb(244, 247, 246);
+        Controls.Add(split);
+        Font = new Font("Segoe UI", 9.5F);
+        Name = "TicketEntryUserControl";
+        Size = new Size(1331, 492);
+        split.Panel1.ResumeLayout(false);
+        split.Panel2.ResumeLayout(false);
+        ((System.ComponentModel.ISupportInitialize)split).EndInit();
+        split.ResumeLayout(false);
+        cardLeft.ResumeLayout(false);
+        contentLeft.ResumeLayout(false);
+        contentLeft.PerformLayout();
+        rtbWrapper.ResumeLayout(false);
+        bottomWrapper.ResumeLayout(false);
+        cardRight.ResumeLayout(false);
+        ResumeLayout(false);
     }
 }

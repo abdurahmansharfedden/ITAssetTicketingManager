@@ -27,156 +27,178 @@ partial class SettingsUserControl
 
     private void InitializeComponent()
     {
-        this.pnlHeader = new System.Windows.Forms.Panel();
-        this.lblTitle = new System.Windows.Forms.Label();
-        this.pnlRightContainer = new System.Windows.Forms.Panel();
-        this.flow = new System.Windows.Forms.FlowLayoutPanel();
-        this.btnAdd = new System.Windows.Forms.Button();
-        this.pnlGridWrapper = new System.Windows.Forms.Panel();
-        this.card = new System.Windows.Forms.Panel();
-        this.strip = new System.Windows.Forms.Panel();
-        this.lblSection = new System.Windows.Forms.Label();
-        this.lblRecordCount = new System.Windows.Forms.Label();
-        this.gridStaff = new System.Windows.Forms.DataGridView();
-
-        this.pnlHeader.SuspendLayout();
-        this.pnlRightContainer.SuspendLayout();
-        this.flow.SuspendLayout();
-        this.pnlGridWrapper.SuspendLayout();
-        this.card.SuspendLayout();
-        this.strip.SuspendLayout();
-        ((System.ComponentModel.ISupportInitialize)(this.gridStaff)).BeginInit();
-        this.SuspendLayout();
-
+        pnlHeader = new Panel();
+        pnlRightContainer = new Panel();
+        flow = new FlowLayoutPanel();
+        btnAdd = new Button();
+        lblTitle = new Label();
+        pnlGridWrapper = new Panel();
+        card = new Panel();
+        gridStaff = new DataGridView();
+        strip = new Panel();
+        lblRecordCount = new Label();
+        lblSection = new Label();
+        pnlHeader.SuspendLayout();
+        pnlRightContainer.SuspendLayout();
+        flow.SuspendLayout();
+        pnlGridWrapper.SuspendLayout();
+        card.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)gridStaff).BeginInit();
+        strip.SuspendLayout();
+        SuspendLayout();
         // 
         // pnlHeader
         // 
-        this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
-        this.pnlHeader.Height = 70;
-        this.pnlHeader.BackColor = System.Drawing.Color.White;
-        this.pnlHeader.Padding = new System.Windows.Forms.Padding(28, 0, 20, 0);
-        this.pnlHeader.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlHeader_Paint);
-        this.pnlHeader.Controls.Add(this.pnlRightContainer);
-        this.pnlHeader.Controls.Add(this.lblTitle);
-
-        // 
-        // lblTitle
-        // 
-        this.lblTitle.Text = "System Administration";
-        this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-        this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(22, 32, 56);
-        this.lblTitle.AutoSize = false;
-        this.lblTitle.Dock = System.Windows.Forms.DockStyle.Left;
-        this.lblTitle.Width = 380;
-        this.lblTitle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-
+        pnlHeader.BackColor = Color.White;
+        pnlHeader.Controls.Add(pnlRightContainer);
+        pnlHeader.Controls.Add(lblTitle);
+        pnlHeader.Dock = DockStyle.Top;
+        pnlHeader.Location = new Point(0, 0);
+        pnlHeader.Name = "pnlHeader";
+        pnlHeader.Padding = new Padding(28, 0, 20, 0);
+        pnlHeader.Size = new Size(1331, 70);
+        pnlHeader.TabIndex = 1;
+        pnlHeader.Paint += pnlHeader_Paint;
         // 
         // pnlRightContainer
         // 
-        this.pnlRightContainer.Dock = System.Windows.Forms.DockStyle.Right;
-        this.pnlRightContainer.Width = 200;
-        this.pnlRightContainer.BackColor = System.Drawing.Color.White;
-        this.pnlRightContainer.Controls.Add(this.flow);
-
+        pnlRightContainer.BackColor = Color.White;
+        pnlRightContainer.Controls.Add(flow);
+        pnlRightContainer.Dock = DockStyle.Right;
+        pnlRightContainer.Location = new Point(1111, 0);
+        pnlRightContainer.Name = "pnlRightContainer";
+        pnlRightContainer.Size = new Size(200, 70);
+        pnlRightContainer.TabIndex = 0;
         // 
         // flow
         // 
-        this.flow.Dock = System.Windows.Forms.DockStyle.Fill;
-        this.flow.FlowDirection = System.Windows.Forms.FlowDirection.RightToLeft;
-        this.flow.WrapContents = false;
-        this.flow.BackColor = System.Drawing.Color.Transparent;
-        this.flow.Padding = new System.Windows.Forms.Padding(0, 16, 0, 0);
-        this.flow.Controls.Add(this.btnAdd);
-
+        flow.BackColor = Color.Transparent;
+        flow.Controls.Add(btnAdd);
+        flow.Dock = DockStyle.Fill;
+        flow.FlowDirection = FlowDirection.RightToLeft;
+        flow.Location = new Point(0, 0);
+        flow.Name = "flow";
+        flow.Padding = new Padding(0, 16, 0, 0);
+        flow.Size = new Size(200, 70);
+        flow.TabIndex = 0;
+        flow.WrapContents = false;
         // 
         // btnAdd
         // 
-        this.btnAdd.Text = "＋  Add Staff";
-        this.btnAdd.Width = 140;
-        this.btnAdd.Height = 36;
-        this.btnAdd.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-        this.btnAdd.ForeColor = System.Drawing.Color.White;
-        this.btnAdd.BackColor = System.Drawing.Color.FromArgb(0, 86, 179);
-        this.btnAdd.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-        this.btnAdd.FlatAppearance.BorderSize = 0;
-        this.btnAdd.Cursor = System.Windows.Forms.Cursors.Hand;
-        this.btnAdd.Margin = new System.Windows.Forms.Padding(6, 0, 0, 0);
-        this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
-        this.btnAdd.MouseEnter += new System.EventHandler(this.btnAdd_MouseEnter);
-        this.btnAdd.MouseLeave += new System.EventHandler(this.btnAdd_MouseLeave);
-
+        btnAdd.BackColor = Color.FromArgb(0, 86, 179);
+        btnAdd.Cursor = Cursors.Hand;
+        btnAdd.FlatAppearance.BorderSize = 0;
+        btnAdd.FlatStyle = FlatStyle.Flat;
+        btnAdd.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+        btnAdd.ForeColor = Color.White;
+        btnAdd.Location = new Point(60, 16);
+        btnAdd.Margin = new Padding(6, 0, 0, 0);
+        btnAdd.Name = "btnAdd";
+        btnAdd.Size = new Size(140, 36);
+        btnAdd.TabIndex = 0;
+        btnAdd.Text = "＋  Add Staff";
+        btnAdd.UseVisualStyleBackColor = false;
+        btnAdd.Click += btnAdd_Click;
+        btnAdd.MouseEnter += btnAdd_MouseEnter;
+        btnAdd.MouseLeave += btnAdd_MouseLeave;
+        // 
+        // lblTitle
+        // 
+        lblTitle.Dock = DockStyle.Left;
+        lblTitle.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
+        lblTitle.ForeColor = Color.FromArgb(22, 32, 56);
+        lblTitle.Location = new Point(28, 0);
+        lblTitle.Name = "lblTitle";
+        lblTitle.Size = new Size(380, 70);
+        lblTitle.TabIndex = 1;
+        lblTitle.Text = "System Administration";
+        lblTitle.TextAlign = ContentAlignment.MiddleLeft;
         // 
         // pnlGridWrapper
         // 
-        this.pnlGridWrapper.Dock = System.Windows.Forms.DockStyle.Fill;
-        this.pnlGridWrapper.BackColor = System.Drawing.Color.FromArgb(244, 247, 246);
-        this.pnlGridWrapper.Padding = new System.Windows.Forms.Padding(24, 16, 24, 24);
-        this.pnlGridWrapper.Controls.Add(this.card);
-
+        pnlGridWrapper.BackColor = Color.FromArgb(244, 247, 246);
+        pnlGridWrapper.Controls.Add(card);
+        pnlGridWrapper.Dock = DockStyle.Fill;
+        pnlGridWrapper.Location = new Point(0, 70);
+        pnlGridWrapper.Name = "pnlGridWrapper";
+        pnlGridWrapper.Padding = new Padding(24, 16, 24, 24);
+        pnlGridWrapper.Size = new Size(1331, 422);
+        pnlGridWrapper.TabIndex = 0;
         // 
         // card
         // 
-        this.card.Dock = System.Windows.Forms.DockStyle.Fill;
-        this.card.BackColor = System.Drawing.Color.White;
-        this.card.Paint += new System.Windows.Forms.PaintEventHandler(this.card_Paint);
-        this.card.Controls.Add(this.gridStaff);
-        this.card.Controls.Add(this.strip);
-
-        // 
-        // strip
-        // 
-        this.strip.Dock = System.Windows.Forms.DockStyle.Top;
-        this.strip.Height = 42;
-        this.strip.BackColor = System.Drawing.Color.White;
-        this.strip.Padding = new System.Windows.Forms.Padding(16, 0, 16, 0);
-        this.strip.Paint += new System.Windows.Forms.PaintEventHandler(this.strip_Paint);
-        this.strip.Controls.Add(this.lblRecordCount);
-        this.strip.Controls.Add(this.lblSection);
-
-        // 
-        // lblSection
-        // 
-        this.lblSection.Text = "REGISTERED IT STAFF";
-        this.lblSection.Font = new System.Drawing.Font("Segoe UI", 7.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
-        this.lblSection.ForeColor = System.Drawing.Color.FromArgb(120, 130, 148);
-        this.lblSection.AutoSize = false;
-        this.lblSection.Dock = System.Windows.Forms.DockStyle.Left;
-        this.lblSection.Width = 200;
-        this.lblSection.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-
-        // 
-        // lblRecordCount
-        // 
-        this.lblRecordCount.Text = "0 records";
-        this.lblRecordCount.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-        this.lblRecordCount.ForeColor = System.Drawing.Color.FromArgb(120, 130, 148);
-        this.lblRecordCount.AutoSize = false;
-        this.lblRecordCount.Dock = System.Windows.Forms.DockStyle.Right;
-        this.lblRecordCount.Width = 100;
-        this.lblRecordCount.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-
+        card.BackColor = Color.White;
+        card.Controls.Add(gridStaff);
+        card.Controls.Add(strip);
+        card.Dock = DockStyle.Fill;
+        card.Location = new Point(24, 16);
+        card.Name = "card";
+        card.Size = new Size(1283, 382);
+        card.TabIndex = 0;
+        card.Paint += card_Paint;
         // 
         // gridStaff
         // 
-        this.gridStaff.Dock = System.Windows.Forms.DockStyle.Fill;
-
+        gridStaff.ColumnHeadersHeight = 29;
+        gridStaff.Dock = DockStyle.Fill;
+        gridStaff.Location = new Point(0, 42);
+        gridStaff.Name = "gridStaff";
+        gridStaff.RowHeadersWidth = 51;
+        gridStaff.Size = new Size(1283, 340);
+        gridStaff.TabIndex = 0;
+        // 
+        // strip
+        // 
+        strip.BackColor = Color.White;
+        strip.Controls.Add(lblRecordCount);
+        strip.Controls.Add(lblSection);
+        strip.Dock = DockStyle.Top;
+        strip.Location = new Point(0, 0);
+        strip.Name = "strip";
+        strip.Padding = new Padding(16, 0, 16, 0);
+        strip.Size = new Size(1283, 42);
+        strip.TabIndex = 1;
+        strip.Paint += strip_Paint;
+        // 
+        // lblRecordCount
+        // 
+        lblRecordCount.Dock = DockStyle.Right;
+        lblRecordCount.Font = new Font("Segoe UI", 8.5F);
+        lblRecordCount.ForeColor = Color.FromArgb(120, 130, 148);
+        lblRecordCount.Location = new Point(1167, 0);
+        lblRecordCount.Name = "lblRecordCount";
+        lblRecordCount.Size = new Size(100, 42);
+        lblRecordCount.TabIndex = 0;
+        lblRecordCount.Text = "0 records";
+        lblRecordCount.TextAlign = ContentAlignment.MiddleRight;
+        // 
+        // lblSection
+        // 
+        lblSection.Dock = DockStyle.Left;
+        lblSection.Font = new Font("Segoe UI", 7.5F, FontStyle.Bold);
+        lblSection.ForeColor = Color.FromArgb(120, 130, 148);
+        lblSection.Location = new Point(16, 0);
+        lblSection.Name = "lblSection";
+        lblSection.Size = new Size(200, 42);
+        lblSection.TabIndex = 1;
+        lblSection.Text = "REGISTERED IT STAFF";
+        lblSection.TextAlign = ContentAlignment.MiddleLeft;
         // 
         // SettingsUserControl
         // 
-        this.Dock = System.Windows.Forms.DockStyle.Fill;
-        this.BackColor = System.Drawing.Color.FromArgb(244, 247, 246);
-        this.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-        
-        this.Controls.Add(this.pnlGridWrapper);
-        this.Controls.Add(this.pnlHeader);
-
-        this.pnlHeader.ResumeLayout(false);
-        this.pnlRightContainer.ResumeLayout(false);
-        this.flow.ResumeLayout(false);
-        this.pnlGridWrapper.ResumeLayout(false);
-        this.card.ResumeLayout(false);
-        this.strip.ResumeLayout(false);
-        ((System.ComponentModel.ISupportInitialize)(this.gridStaff)).EndInit();
-        this.ResumeLayout(false);
+        BackColor = Color.FromArgb(244, 247, 246);
+        Controls.Add(pnlGridWrapper);
+        Controls.Add(pnlHeader);
+        Font = new Font("Segoe UI", 9.5F);
+        Name = "SettingsUserControl";
+        Size = new Size(1331, 492);
+        pnlHeader.ResumeLayout(false);
+        pnlRightContainer.ResumeLayout(false);
+        flow.ResumeLayout(false);
+        pnlGridWrapper.ResumeLayout(false);
+        card.ResumeLayout(false);
+        ((System.ComponentModel.ISupportInitialize)gridStaff).EndInit();
+        strip.ResumeLayout(false);
+        ResumeLayout(false);
     }
 }
