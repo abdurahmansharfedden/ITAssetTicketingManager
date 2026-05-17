@@ -26,19 +26,20 @@ public partial class AuditTrailUserControl : UserControl
 
     private void LoadHardwareLogs(ApplicationDbContext ctx)
     {
+        var assetLookup = ctx.Assets.ToDictionary(a => a.Id, a => a.AssetTag);
+        var staffLookup = ctx.Staff.ToDictionary(s => s.Id, s => s.FullName);
+
         var hardwareLogs = ctx.AssetLogs
-            .Include(l => l.Asset)
-            .Include(l => l.PerformedByStaff)
             .OrderByDescending(l => l.Timestamp)
             .Select(l => new
             {
                 l.Id,
                 Timestamp = l.Timestamp.ToLocalTime(),
-                Asset = l.Asset != null ? l.Asset.AssetTag : "Unknown",
+                Asset = assetLookup.TryGetValue(l.AssetId, out var tag) ? tag : "Unknown",
                 Action = l.ActionType,
                 Previous = l.PreviousState,
                 New = l.NewState,
-                User = l.PerformedByStaff != null ? l.PerformedByStaff.FullName : "System",
+                User = staffLookup.TryGetValue(l.PerformedByStaffId, out var name) ? name : "System",
                 Note = l.SystemNote
             })
             .ToList();
@@ -60,19 +61,20 @@ public partial class AuditTrailUserControl : UserControl
 
     private void LoadTicketLogs(ApplicationDbContext ctx)
     {
+        var ticketLookup = ctx.Tickets.ToDictionary(t => t.Id, t => t.Title);
+        var staffLookup = ctx.Staff.ToDictionary(s => s.Id, s => s.FullName);
+
         var ticketLogs = ctx.TicketLogs
-            .Include(l => l.Ticket)
-            .Include(l => l.PerformedByStaff)
             .OrderByDescending(l => l.Timestamp)
             .Select(l => new
             {
                 l.Id,
                 Timestamp = l.Timestamp.ToLocalTime(),
-                Ticket = l.Ticket != null ? l.Ticket.Title : "Unknown",
+                Ticket = ticketLookup.TryGetValue(l.TicketId, out var title) ? title : "Unknown",
                 Action = l.ActionType,
                 Previous = l.PreviousState,
                 New = l.NewState,
-                User = l.PerformedByStaff != null ? l.PerformedByStaff.FullName : "System",
+                User = staffLookup.TryGetValue(l.PerformedByStaffId, out var name) ? name : "System",
                 Note = l.SystemNote
             })
             .ToList();

@@ -32,7 +32,6 @@ public partial class DashboardUserControl : UserControl
         lblToday.Text = $"📅  {DateTime.Now:dddd, MMMM d, yyyy}";
         lblTitle.Text = $"Welcome back, {ITAssetTicketingManager.Security.SessionManager.CurrentUser?.FullName} ({ITAssetTicketingManager.Security.SessionManager.CurrentUser?.Role})";
 
-
     }
 
     private void ConfigureGrid()
@@ -55,6 +54,46 @@ public partial class DashboardUserControl : UserControl
         gridActivity.DefaultCellStyle.Padding = new Padding(4, 0, 0, 0);
         
         gridActivity.RowPrePaint += (_, e) => e.PaintParts &= ~DataGridViewPaintParts.Focus;
+        gridActivity.CellPainting += OnCellPainting;
+    }
+
+    private void OnCellPainting(object? sender, DataGridViewCellPaintingEventArgs e)
+    {
+        if (e.RowIndex < 0 || e.ColumnIndex < 0) return;
+
+        string colName = gridActivity.Columns[e.ColumnIndex].Name;
+
+        if (colName == "Priority")
+        {
+            e.PaintBackground(e.ClipBounds, true);
+
+            var priority = e.Value?.ToString() ?? string.Empty;
+            var (fg, bg) = priority switch
+            {
+                "🔥 Critical" => (Color.FromArgb(220, 38, 38), Color.FromArgb(254, 226, 226)),
+                "⚠️ High"     => (Color.FromArgb(234, 88, 12), Color.FromArgb(255, 237, 213)),
+                _             => (Color.FromArgb(107, 114, 128), Color.FromArgb(243, 244, 246)),
+            };
+
+            DrawBadge(e, priority, fg, bg, width: 90);
+            e.Handled = true;
+        }
+    }
+
+    private static void DrawBadge(DataGridViewCellPaintingEventArgs e, string text, Color fg, Color bg, int width)
+    {
+        const int pH = 22;
+        int cx = e.CellBounds.Left + e.CellBounds.Width / 2;
+        int cy = e.CellBounds.Top  + e.CellBounds.Height / 2;
+        var pill = new Rectangle(cx - width / 2, cy - pH / 2, width, pH);
+
+        using var bgBrush = new SolidBrush(bg);
+        e.Graphics!.FillRectangle(bgBrush, pill);
+
+        using var fgBrush = new SolidBrush(fg);
+        using var font    = new Font("Segoe UI", 8f, FontStyle.Bold);
+        var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
+        e.Graphics!.DrawString(text, font, fgBrush, pill, sf);
     }
 
     private void DrawCardBorder(object? sender, PaintEventArgs e)
@@ -119,14 +158,14 @@ public partial class DashboardUserControl : UserControl
             
             var feedData = urgentTickets.Select(t => new
             {
-                Icon = t.Priority == TicketPriority.Critical ? "🔥" : "⚠️",
+                Priority = t.Priority == TicketPriority.Critical ? "🔥 Critical" : "⚠️ High",
                 Title = $"#{t.Id} {t.Title}",
                 Requester = t.RequesterEmployee?.FullName ?? "Unknown"
             }).ToList();
 
             gridActivity.DataSource = feedData;
-            gridActivity.Columns["Icon"]!.FillWeight = 10;
-            gridActivity.Columns["Title"]!.FillWeight = 50;
+            gridActivity.Columns["Priority"]!.FillWeight = 20;
+            gridActivity.Columns["Title"]!.FillWeight = 40;
             gridActivity.Columns["Requester"]!.FillWeight = 40;
             gridActivity.ClearSelection();
         }
@@ -163,7 +202,6 @@ public partial class DashboardUserControl : UserControl
         chkTasks.Items.Add("Review upcoming hardware warranty expirations", false);
         chkTasks.Items.Add("Run daily PostgreSQL backup script", false);
     }
-
 
 
     private void split_HandleCreated(object? sender, EventArgs e)

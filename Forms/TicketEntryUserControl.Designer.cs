@@ -10,6 +10,8 @@ partial class TicketEntryUserControl
     private System.Windows.Forms.ComboBox cmbPriority;
     private System.Windows.Forms.Label lblRequester;
     private System.Windows.Forms.Label lblPriority;
+    private System.Windows.Forms.Label lblExpectedTime;
+    private System.Windows.Forms.ComboBox cmbExpectedTime;
     private System.Windows.Forms.RichTextBox rtbDescription;
     private System.Windows.Forms.Button btnSubmit;
     private System.Windows.Forms.FlowLayoutPanel flpSOPs;
@@ -44,6 +46,8 @@ partial class TicketEntryUserControl
         cmbCategory = new ComboBox();
         cmbPriority = new ComboBox();
         lblPriority = new Label();
+        lblExpectedTime = new Label();
+        cmbExpectedTime = new ComboBox();
         rtbDescription = new RichTextBox();
         btnSubmit = new Button();
         flpSOPs = new FlowLayoutPanel();
@@ -116,6 +120,7 @@ partial class TicketEntryUserControl
         cmbCategory.Name = "cmbCategory";
         cmbCategory.Size = new Size(169, 31);
         cmbCategory.TabIndex = 3;
+        cmbCategory.SelectedIndexChanged += OnCategoryChanged;
         // 
         // cmbPriority
         // 
@@ -138,6 +143,29 @@ partial class TicketEntryUserControl
         lblPriority.Size = new Size(61, 20);
         lblPriority.TabIndex = 4;
         lblPriority.Text = "Priority";
+        // 
+        // lblExpectedTime
+        // 
+        lblExpectedTime.AutoSize = true;
+        lblExpectedTime.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+        lblExpectedTime.ForeColor = Color.FromArgb(120, 130, 148);
+        lblExpectedTime.Location = new Point(0, 236);
+        lblExpectedTime.Name = "lblExpectedTime";
+        lblExpectedTime.Size = new Size(110, 20);
+        lblExpectedTime.TabIndex = 8;
+        lblExpectedTime.Text = "Expected Time";
+        // 
+        // cmbExpectedTime
+        // 
+        cmbExpectedTime.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        cmbExpectedTime.BackColor = Color.FromArgb(248, 249, 251);
+        cmbExpectedTime.DropDownStyle = ComboBoxStyle.DropDownList;
+        cmbExpectedTime.FlatStyle = FlatStyle.Flat;
+        cmbExpectedTime.Font = new Font("Segoe UI", 10.5F);
+        cmbExpectedTime.Location = new Point(0, 260);
+        cmbExpectedTime.Name = "cmbExpectedTime";
+        cmbExpectedTime.Size = new Size(312, 31);
+        cmbExpectedTime.TabIndex = 9;
         // 
         // rtbDescription
         // 
@@ -233,6 +261,8 @@ partial class TicketEntryUserControl
         contentLeft.Controls.Add(cmbCategory);
         contentLeft.Controls.Add(lblPriority);
         contentLeft.Controls.Add(cmbPriority);
+        contentLeft.Controls.Add(lblExpectedTime);
+        contentLeft.Controls.Add(cmbExpectedTime);
         contentLeft.Controls.Add(lblDescription);
         contentLeft.Controls.Add(rtbWrapper);
         contentLeft.Dock = DockStyle.Fill;
@@ -269,7 +299,7 @@ partial class TicketEntryUserControl
         lblDescription.AutoSize = true;
         lblDescription.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
         lblDescription.ForeColor = Color.FromArgb(120, 130, 148);
-        lblDescription.Location = new Point(0, 236);
+        lblDescription.Location = new Point(0, 316);
         lblDescription.Name = "lblDescription";
         lblDescription.Size = new Size(89, 20);
         lblDescription.TabIndex = 6;
@@ -280,10 +310,10 @@ partial class TicketEntryUserControl
         rtbWrapper.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
         rtbWrapper.BackColor = Color.FromArgb(248, 249, 251);
         rtbWrapper.Controls.Add(rtbDescription);
-        rtbWrapper.Location = new Point(0, 260);
+        rtbWrapper.Location = new Point(0, 340);
         rtbWrapper.Name = "rtbWrapper";
         rtbWrapper.Padding = new Padding(8);
-        rtbWrapper.Size = new Size(312, 248);
+        rtbWrapper.Size = new Size(312, 168);
         rtbWrapper.TabIndex = 7;
         rtbWrapper.Paint += DrawCardBorder;
         // 

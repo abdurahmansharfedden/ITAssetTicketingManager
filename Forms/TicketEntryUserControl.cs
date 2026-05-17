@@ -73,9 +73,52 @@ public partial class TicketEntryUserControl : UserControl
         cmbCategory.DataSource = Enum.GetValues(typeof(TicketCategory));
         cmbPriority.DataSource = Enum.GetValues(typeof(TicketPriority));
         
+        cmbPriority.SelectedIndexChanged += OnPriorityChanged;
+
         // Clear selection initially
         cmbCategory.SelectedIndex = -1;
         cmbPriority.SelectedItem = TicketPriority.Medium;
+    }
+
+    private void OnPriorityChanged(object? sender, EventArgs e)
+    {
+        if (cmbPriority.SelectedItem == null) return;
+        
+        var priority = (TicketPriority)cmbPriority.SelectedItem;
+        cmbExpectedTime.Items.Clear();
+        
+        if (priority == TicketPriority.Critical)
+        {
+            cmbExpectedTime.Items.Add("1 Hour");
+            cmbExpectedTime.Items.Add("4 Hours");
+            cmbExpectedTime.Items.Add("1 Day");
+            cmbExpectedTime.Items.Add("2 Days");
+            cmbExpectedTime.Items.Add("3 Days");
+        }
+        else if (priority == TicketPriority.High)
+        {
+            cmbExpectedTime.Items.Add("4 Hours");
+            cmbExpectedTime.Items.Add("1 Day");
+            cmbExpectedTime.Items.Add("3 Days");
+            cmbExpectedTime.Items.Add("1 Week");
+        }
+        else if (priority == TicketPriority.Medium)
+        {
+            cmbExpectedTime.Items.Add("1 Day");
+            cmbExpectedTime.Items.Add("3 Days");
+            cmbExpectedTime.Items.Add("1 Week");
+            cmbExpectedTime.Items.Add("2 Weeks");
+        }
+        else
+        {
+            cmbExpectedTime.Items.Add("3 Days");
+            cmbExpectedTime.Items.Add("1 Week");
+            cmbExpectedTime.Items.Add("2 Weeks");
+            cmbExpectedTime.Items.Add("1 Month");
+        }
+        
+        if (cmbExpectedTime.Items.Count > 0)
+            cmbExpectedTime.SelectedIndex = 0;
     }
 
     private void OnCategoryChanged(object? sender, EventArgs e)
@@ -143,6 +186,7 @@ public partial class TicketEntryUserControl : UserControl
             Description = rtbDescription.Text.Trim(),
             Category = (TicketCategory)cmbCategory.SelectedItem,
             Priority = (TicketPriority)cmbPriority.SelectedItem!,
+            ExpectedResolutionTime = cmbExpectedTime.SelectedItem?.ToString() ?? "",
             RequesterEmployeeId = selectedEmployee.Id,
             RequesterEmployee = requester!,
             Status = TicketStatus.Open,
@@ -153,6 +197,21 @@ public partial class TicketEntryUserControl : UserControl
         try
         {
             _context.Tickets.Add(newTicket);
+
+            // Log ticket creation to audit trail
+            var staffId = ITAssetTicketingManager.Security.SessionManager.CurrentUser?.Id ?? 0;
+            _context.TicketLogs.Add(new TicketHistoryLog
+            {
+                Id                 = _context.TicketLogs.Count + 1,
+                TicketId           = newTicket.Id,
+                PerformedByStaffId = staffId,
+                Timestamp          = DateTime.UtcNow,
+                ActionType         = "Created",
+                PreviousState      = null,
+                NewState           = "Open",
+                SystemNote         = $"Ticket '{newTicket.Title}' created with {newTicket.Priority} priority."
+            });
+
             _context.SaveChanges();
 
             MessageBox.Show("Support ticket has been created and logged.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);

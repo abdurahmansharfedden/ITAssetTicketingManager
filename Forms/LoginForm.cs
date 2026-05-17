@@ -18,8 +18,8 @@ public partial class LoginForm : Form
     {
         _context = context;
         InitializeComponent();
+        try { this.Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { /* Ignore if it fails */ }
         ApplyCustomRendering();
-        LoadStaff();
     }
 
     private void ApplyCustomRendering()
@@ -32,15 +32,14 @@ public partial class LoginForm : Form
         };
     }
 
-    private void LoadStaff()
-    {
-        var staffList = _context.Staff.OrderBy(s => s.FullName).ToList();
-        cmbStaff.DataSource = staffList;
-    }
+
 
     private void OnLoginClicked(object? sender, EventArgs e)
     {
-        if (cmbStaff.SelectedItem is Staff selectedStaff)
+        string username = txtUsername.Text.Trim();
+        var selectedStaff = _context.Staff.FirstOrDefault(s => s.Username == username);
+
+        if (selectedStaff != null)
         {
             bool isValid = BCrypt.Net.BCrypt.Verify(txtPassword.Text, selectedStaff.PasswordHash);
             if (isValid)
@@ -56,11 +55,12 @@ public partial class LoginForm : Form
                 txtPassword.Focus();
             }
         }
-    }
-
-    private void cmbStaff_SelectedIndexChanged(object? sender, EventArgs e)
-    {
-        txtPassword.Focus();
+        else
+        {
+            MessageBox.Show("Invalid Credentials", "Authentication Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            txtPassword.Clear();
+            txtUsername.Focus();
+        }
     }
 
     private void btnLogin_MouseEnter(object? sender, EventArgs e)

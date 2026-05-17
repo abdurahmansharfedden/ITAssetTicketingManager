@@ -25,6 +25,8 @@ public class Ticket
     [Required]
     public TicketPriority Priority { get; set; } = TicketPriority.Low;
 
+    public string ExpectedResolutionTime { get; set; } = string.Empty;
+
     /// <summary>UTC timestamp set automatically at creation time.</summary>
     [Required]
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;

@@ -114,6 +114,10 @@ public partial class TicketsUserControl : UserControl
         {
             PaintCategoryBadge(e);
         }
+        else if (colName == "Priority")
+        {
+            PaintPriorityBadge(e);
+        }
     }
 
     private static void PaintStatusBadge(DataGridViewCellPaintingEventArgs e)
@@ -147,6 +151,24 @@ public partial class TicketsUserControl : UserControl
         };
 
         DrawBadge(e, cat, fg, bg, width: 84);
+        e.Handled = true;
+    }
+
+    private static void PaintPriorityBadge(DataGridViewCellPaintingEventArgs e)
+    {
+        e.PaintBackground(e.ClipBounds, true);
+
+        var priority = e.Value?.ToString() ?? string.Empty;
+        var (fg, bg) = priority switch
+        {
+            "🔥 Critical" => (Color.FromArgb(220, 38, 38), Color.FromArgb(254, 226, 226)),
+            "⚠️ High"     => (Color.FromArgb(234, 88, 12), Color.FromArgb(255, 237, 213)),
+            "Medium"      => (Color.FromArgb(202, 138, 4), Color.FromArgb(254, 252, 232)),
+            "Low"         => (Color.FromArgb(22, 163, 74), Color.FromArgb(220, 252, 231)),
+            _             => (Color.FromArgb(107, 114, 128), Color.FromArgb(243, 244, 246)),
+        };
+
+        DrawBadge(e, priority, fg, bg, width: 90);
         e.Handled = true;
     }
 

@@ -9,6 +9,7 @@ partial class SettingsUserControl
     private System.Windows.Forms.Panel pnlRightContainer;
     private System.Windows.Forms.FlowLayoutPanel flow;
     private System.Windows.Forms.Button btnAdd;
+    private System.Windows.Forms.Button btnManageKB;
     private System.Windows.Forms.Panel pnlGridWrapper;
     private System.Windows.Forms.Panel card;
     private System.Windows.Forms.Panel strip;
@@ -31,6 +32,7 @@ partial class SettingsUserControl
         pnlRightContainer = new Panel();
         flow = new FlowLayoutPanel();
         btnAdd = new Button();
+        btnManageKB = new Button();
         lblTitle = new Label();
         pnlGridWrapper = new Panel();
         card = new Panel();
@@ -67,21 +69,26 @@ partial class SettingsUserControl
         pnlRightContainer.Dock = DockStyle.Right;
         pnlRightContainer.Location = new Point(1111, 0);
         pnlRightContainer.Name = "pnlRightContainer";
-        pnlRightContainer.Size = new Size(200, 70);
+        pnlRightContainer.Size = new Size(380, 70);
         pnlRightContainer.TabIndex = 0;
+        pnlRightContainer.AutoSize = true;
+        pnlRightContainer.AutoSizeMode = AutoSizeMode.GrowAndShrink;
         // 
         // flow
         // 
         flow.BackColor = Color.Transparent;
         flow.Controls.Add(btnAdd);
+        flow.Controls.Add(btnManageKB);
         flow.Dock = DockStyle.Fill;
         flow.FlowDirection = FlowDirection.RightToLeft;
         flow.Location = new Point(0, 0);
         flow.Name = "flow";
         flow.Padding = new Padding(0, 16, 0, 0);
-        flow.Size = new Size(200, 70);
+        flow.Size = new Size(380, 70);
         flow.TabIndex = 0;
         flow.WrapContents = false;
+        flow.AutoSize = true;
+        flow.AutoSizeMode = AutoSizeMode.GrowAndShrink;
         // 
         // btnAdd
         // 
@@ -101,6 +108,24 @@ partial class SettingsUserControl
         btnAdd.Click += btnAdd_Click;
         btnAdd.MouseEnter += btnAdd_MouseEnter;
         btnAdd.MouseLeave += btnAdd_MouseLeave;
+        // 
+        // btnManageKB
+        // 
+        btnManageKB.BackColor = Color.FromArgb(34, 197, 120);
+        btnManageKB.Cursor = Cursors.Hand;
+        btnManageKB.FlatAppearance.BorderSize = 0;
+        btnManageKB.FlatStyle = FlatStyle.Flat;
+        btnManageKB.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+        btnManageKB.ForeColor = Color.White;
+        btnManageKB.Margin = new Padding(6, 0, 0, 0);
+        btnManageKB.Name = "btnManageKB";
+        btnManageKB.Size = new Size(155, 36);
+        btnManageKB.TabIndex = 2;
+        btnManageKB.Text = "Add KB Article";
+        btnManageKB.UseVisualStyleBackColor = false;
+        btnManageKB.Click += btnManageKB_Click;
+        btnManageKB.MouseEnter += btnManageKB_MouseEnter;
+        btnManageKB.MouseLeave += btnManageKB_MouseLeave;
         // 
         // lblTitle
         // 

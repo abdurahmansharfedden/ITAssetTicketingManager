@@ -163,6 +163,21 @@ public partial class SettingsUserControl : UserControl
     private void btnAdd_MouseEnter(object? sender, EventArgs e) => btnAdd.BackColor = ColAccentHover;
     private void btnAdd_MouseLeave(object? sender, EventArgs e) => btnAdd.BackColor = ColAccent;
 
+    private void btnManageKB_Click(object? sender, EventArgs e)
+    {
+        using var ctx = DbContextFactory.Create();
+        using var form = new AddArticleForm(ctx);
+        if (form.ShowDialog() == DialogResult.OK)
+        {
+            MessageBox.Show("Knowledge Base article added successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+    }
+
+    private static readonly Color ColKBGreen = Color.FromArgb(34, 197, 120);
+    private static readonly Color ColKBGreenHover = Color.FromArgb(22, 163, 96);
+    private void btnManageKB_MouseEnter(object? sender, EventArgs e) => btnManageKB.BackColor = ColKBGreenHover;
+    private void btnManageKB_MouseLeave(object? sender, EventArgs e) => btnManageKB.BackColor = ColKBGreen;
+
     private void pnlHeader_Paint(object? sender, PaintEventArgs e)
     {
         using var pen = new Pen(ColBorder, 1);

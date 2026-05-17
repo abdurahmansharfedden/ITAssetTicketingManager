@@ -5,7 +5,7 @@ partial class LoginForm
     private System.ComponentModel.IContainer components = null;
 
     // Controls
-    private System.Windows.Forms.ComboBox cmbStaff;
+    private System.Windows.Forms.TextBox txtUsername;
     private System.Windows.Forms.TextBox txtPassword;
     private System.Windows.Forms.Button btnLogin;
     private System.Windows.Forms.Button btnExit;
@@ -25,7 +25,7 @@ partial class LoginForm
 
     private void InitializeComponent()
     {
-        cmbStaff = new ComboBox();
+        txtUsername = new TextBox();
         txtPassword = new TextBox();
         btnLogin = new Button();
         btnExit = new Button();
@@ -37,17 +37,16 @@ partial class LoginForm
         flow.SuspendLayout();
         SuspendLayout();
         // 
-        // cmbStaff
         // 
-        cmbStaff.DisplayMember = "FullName";
-        cmbStaff.DropDownStyle = ComboBoxStyle.DropDownList;
-        cmbStaff.Font = new Font("Segoe UI", 12F);
-        cmbStaff.Location = new Point(0, 40);
-        cmbStaff.Margin = new Padding(0, 0, 0, 15);
-        cmbStaff.Name = "cmbStaff";
-        cmbStaff.Size = new Size(320, 36);
-        cmbStaff.TabIndex = 0;
-        cmbStaff.SelectedIndexChanged += cmbStaff_SelectedIndexChanged;
+        // txtUsername
+        // 
+        txtUsername.Font = new Font("Segoe UI", 12F);
+        txtUsername.Location = new Point(0, 40);
+        txtUsername.Margin = new Padding(0, 0, 0, 15);
+        txtUsername.Name = "txtUsername";
+        txtUsername.PlaceholderText = "Enter your username";
+        txtUsername.Size = new Size(320, 34);
+        txtUsername.TabIndex = 0;
         // 
         // txtPassword
         // 
@@ -134,7 +133,7 @@ partial class LoginForm
         // 
         // flow
         // 
-        flow.Controls.Add(cmbStaff);
+        flow.Controls.Add(txtUsername);
         flow.Controls.Add(txtPassword);
         flow.Controls.Add(btnLogin);
         flow.Controls.Add(btnExit);

@@ -62,7 +62,6 @@ partial class DashboardUserControl
         lblTitle = new Label();
         rightFlow = new FlowLayoutPanel();
         lblToday = new Label();
-
         pnlStatsRow = new Panel();
         gridStats = new TableLayoutPanel();
         margin1 = new Panel();
@@ -152,7 +151,6 @@ partial class DashboardUserControl
         // 
         rightFlow.AutoSize = true;
         rightFlow.Controls.Add(lblToday);
-
         rightFlow.Dock = DockStyle.Right;
         rightFlow.FlowDirection = FlowDirection.RightToLeft;
         rightFlow.Location = new Point(1107, 0);
@@ -174,25 +172,6 @@ partial class DashboardUserControl
         lblToday.TabIndex = 0;
         lblToday.Text = "📅 Date";
         lblToday.TextAlign = ContentAlignment.MiddleRight;
-        // 
-        // btnAddStaff
-        // 
-
-        btnAddStaff.Cursor = Cursors.Hand;
-        btnAddStaff.FlatAppearance.BorderSize = 0;
-        btnAddStaff.FlatStyle = FlatStyle.Flat;
-        btnAddStaff.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-        btnAddStaff.ForeColor = Color.White;
-        btnAddStaff.Location = new Point(0, 20);
-        btnAddStaff.Margin = new Padding(0);
-        btnAddStaff.Name = "btnAddStaff";
-        btnAddStaff.Size = new Size(140, 32);
-        btnAddStaff.TabIndex = 1;
-        btnAddStaff.Text = "＋ Add IT Staff";
-        btnAddStaff.UseVisualStyleBackColor = false;
-        btnAddStaff.Click += btnAddStaff_Click;
-        btnAddStaff.MouseEnter += btnAddStaff_MouseEnter;
-        btnAddStaff.MouseLeave += btnAddStaff_MouseLeave;
         // 
         // pnlStatsRow
         // 

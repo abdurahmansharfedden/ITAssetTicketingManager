@@ -59,8 +59,37 @@ public partial class TicketResolutionForm : Form
 
     private void OnSaveClicked(object? sender, EventArgs e)
     {
+        var previousStatus = _ticket.Status;
+        var previousPriority = _ticket.Priority;
+
         if (cmbStatus.SelectedItem is TicketStatus status) { _ticket.Status = status; }
         if (cmbPriority.SelectedItem is TicketPriority priority) { _ticket.Priority = priority; }
+
+        // Log status change to audit trail
+        if (previousStatus != _ticket.Status)
+        {
+            _context.LogTicketStatusChange(_ticket.Id, previousStatus, _ticket.Status);
+        }
+
+        // Log priority change to audit trail
+        if (previousPriority != _ticket.Priority)
+        {
+            int staffId = _context.CurrentStaffId
+                ?? ITAssetTicketingManager.Security.SessionManager.CurrentUser?.Id
+                ?? 0;
+
+            _context.TicketLogs.Add(new TicketHistoryLog
+            {
+                Id                 = _context.TicketLogs.Count + 1,
+                TicketId           = _ticket.Id,
+                PerformedByStaffId = staffId,
+                Timestamp          = DateTime.UtcNow,
+                ActionType         = "PriorityChange",
+                PreviousState      = previousPriority.ToString(),
+                NewState           = _ticket.Priority.ToString(),
+                SystemNote         = $"Priority changed from '{previousPriority}' to '{_ticket.Priority}'."
+            });
+        }
 
         _context.SaveChanges();
         this.DialogResult = DialogResult.OK;

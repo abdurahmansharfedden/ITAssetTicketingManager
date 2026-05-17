@@ -261,6 +261,7 @@ public static class DatabaseSeeder
                                     "minutes and lasts for about 5 seconds. DisplayPort cable has "   +
                                     "been re-seated but the problem persists.",
             Category              = TicketCategory.Hardware,
+            Priority              = TicketPriority.Low,
             Status                = TicketStatus.Open,
             CreatedAt             = DateTime.UtcNow.AddDays(-3),
             RequesterEmployeeId   = emp1.Id,
@@ -276,6 +277,7 @@ public static class DatabaseSeeder
                                     "new contractor starting on Monday. Please provision a licence "   +
                                     "and configure it on workstation PER-0003.",
             Category              = TicketCategory.General,
+            Priority              = TicketPriority.Medium,
             Status                = TicketStatus.Open,
             CreatedAt             = DateTime.UtcNow.AddDays(-1),
             RequesterEmployeeId   = emp3.Id,
@@ -289,6 +291,7 @@ public static class DatabaseSeeder
                                     "drops every 15–30 minutes, forcing a full re-authentication. "   +
                                     "The issue is reproducible on both Wi-Fi and Ethernet.",
             Category              = TicketCategory.Network,
+            Priority              = TicketPriority.High,
             Status                = TicketStatus.Open,
             CreatedAt             = DateTime.UtcNow.AddDays(-2),
             RequesterEmployeeId   = emp5.Id,
@@ -305,6 +308,7 @@ public static class DatabaseSeeder
                                     "boot. External USB keyboard works fine. Rolled back driver "     +
                                     "with no improvement.",
             Category              = TicketCategory.Hardware,
+            Priority              = TicketPriority.Medium,
             Status                = TicketStatus.InProgress,
             CreatedAt             = DateTime.UtcNow.AddDays(-5),
             RequesterEmployeeId   = emp2.Id,
@@ -322,6 +326,7 @@ public static class DatabaseSeeder
                                     "for all Design department members since the AD group policy "     +
                                     "update on Tuesday. Marketing staff can still access the share.",
             Category              = TicketCategory.Network,
+            Priority              = TicketPriority.Critical,
             Status                = TicketStatus.InProgress,
             CreatedAt             = DateTime.UtcNow.AddDays(-4),
             RequesterEmployeeId   = emp4.Id,
@@ -337,6 +342,7 @@ public static class DatabaseSeeder
                                     "provides less than 2 hours of usage despite the power plan being " +
                                     "set to 'Balanced'. Battery diagnostic reports 38% wear level.",
             Category              = TicketCategory.Hardware,
+            Priority              = TicketPriority.High,
             Status                = TicketStatus.InProgress,
             CreatedAt             = DateTime.UtcNow.AddDays(-6),
             RequesterEmployeeId   = emp5.Id,
@@ -356,6 +362,7 @@ public static class DatabaseSeeder
                                     "Webmail worked correctly. Issue resolved by removing and "        +
                                     "re-adding the email account profile in Outlook.",
             Category              = TicketCategory.General,
+            Priority              = TicketPriority.Low,
             Status                = TicketStatus.Resolved,
             CreatedAt             = DateTime.UtcNow.AddDays(-10),
             RequesterEmployeeId   = emp6.Id,
@@ -372,6 +379,7 @@ public static class DatabaseSeeder
                                     "working. Projector sent for repair — replacement sourced in "     +
                                     "the meantime.",
             Category              = TicketCategory.Hardware,
+            Priority              = TicketPriority.Critical,
             Status                = TicketStatus.Resolved,
             CreatedAt             = DateTime.UtcNow.AddDays(-14),
             RequesterEmployeeId   = emp3.Id,
@@ -382,9 +390,117 @@ public static class DatabaseSeeder
             RelatedAsset          = asset14,
         };
 
+        // Additional tickets to cover all Priority & Category combinations
+        var ticket9 = new Ticket
+        {
+            Id                    = 9,
+            Title                 = "New Contractor Onboarding Setup",
+            Description           = "Please prepare the accounts and basic access for a new contractor starting next week. Standard access is needed.",
+            Category              = TicketCategory.General,
+            Priority              = TicketPriority.High,
+            Status                = TicketStatus.Open,
+            CreatedAt             = DateTime.UtcNow.AddDays(-1),
+            RequesterEmployeeId   = emp1.Id,
+            RequesterEmployee     = emp1,
+        };
+        var ticket10 = new Ticket
+        {
+            Id                    = 10,
+            Title                 = "Office Access Card Not Working",
+            Description           = "My access card is completely dead and I cannot enter the building. I am currently stuck at the front desk.",
+            Category              = TicketCategory.General,
+            Priority              = TicketPriority.Critical,
+            Status                = TicketStatus.InProgress,
+            CreatedAt             = DateTime.UtcNow.AddHours(-2),
+            RequesterEmployeeId   = emp2.Id,
+            RequesterEmployee     = emp2,
+            AssignedStaffId       = adminStaff.Id,
+            AssignedStaff         = adminStaff,
+        };
+        var ticket11 = new Ticket
+        {
+            Id                    = 11,
+            Title                 = "Guest Wi-Fi Password Request",
+            Description           = "I have a client coming in next Friday. What is the current guest Wi-Fi password?",
+            Category              = TicketCategory.Network,
+            Priority              = TicketPriority.Low,
+            Status                = TicketStatus.Resolved,
+            CreatedAt             = DateTime.UtcNow.AddDays(-8),
+            RequesterEmployeeId   = emp4.Id,
+            RequesterEmployee     = emp4,
+            AssignedStaffId       = NetworkEng.Id,
+            AssignedStaff         = NetworkEng,
+        };
+        var ticket12 = new Ticket
+        {
+            Id                    = 12,
+            Title                 = "Intranet Portal Loading Slowly",
+            Description           = "The internal HR portal is taking over a minute to load when connected via the office network.",
+            Category              = TicketCategory.Network,
+            Priority              = TicketPriority.Medium,
+            Status                = TicketStatus.Open,
+            CreatedAt             = DateTime.UtcNow.AddDays(-2),
+            RequesterEmployeeId   = emp6.Id,
+            RequesterEmployee     = emp6,
+        };
+        var ticket13 = new Ticket
+        {
+            Id                    = 13,
+            Title                 = "Update Notepad++ to latest version",
+            Description           = "Can we get the latest version of Notepad++ installed on my workstation? There is a new plugin I need to use.",
+            Category              = TicketCategory.Software,
+            Priority              = TicketPriority.Low,
+            Status                = TicketStatus.Open,
+            CreatedAt             = DateTime.UtcNow.AddDays(-1),
+            RequesterEmployeeId   = emp3.Id,
+            RequesterEmployee     = emp3,
+        };
+        var ticket14 = new Ticket
+        {
+            Id                    = 14,
+            Title                 = "Excel Macro Security Warning",
+            Description           = "I keep getting a security warning every time I open the monthly finance report in Excel. Can this be disabled?",
+            Category              = TicketCategory.Software,
+            Priority              = TicketPriority.Medium,
+            Status                = TicketStatus.InProgress,
+            CreatedAt             = DateTime.UtcNow.AddDays(-3),
+            RequesterEmployeeId   = emp5.Id,
+            RequesterEmployee     = emp5,
+            AssignedStaffId       = helpdeskStaff.Id,
+            AssignedStaff         = helpdeskStaff,
+        };
+        var ticket15 = new Ticket
+        {
+            Id                    = 15,
+            Title                 = "Visual Studio License Expired",
+            Description           = "My Visual Studio Enterprise license seems to have expired and I can no longer compile the main project.",
+            Category              = TicketCategory.Software,
+            Priority              = TicketPriority.High,
+            Status                = TicketStatus.InProgress,
+            CreatedAt             = DateTime.UtcNow.AddHours(-10),
+            RequesterEmployeeId   = emp1.Id,
+            RequesterEmployee     = emp1,
+            AssignedStaffId       = adminStaff.Id,
+            AssignedStaff         = adminStaff,
+        };
+        var ticket16 = new Ticket
+        {
+            Id                    = 16,
+            Title                 = "Core CRM Application is Down",
+            Description           = "The sales CRM is completely inaccessible. It shows a 502 Bad Gateway error. Nobody on the floor can work.",
+            Category              = TicketCategory.Software,
+            Priority              = TicketPriority.Critical,
+            Status                = TicketStatus.Open,
+            CreatedAt             = DateTime.UtcNow.AddMinutes(-30),
+            RequesterEmployeeId   = emp6.Id,
+            RequesterEmployee     = emp6,
+        };
+
         context.Tickets.AddRange(
             ticket1, ticket2, ticket3, ticket4,
-            ticket5, ticket6, ticket7, ticket8);
+            ticket5, ticket6, ticket7, ticket8,
+            ticket9, ticket10, ticket11, ticket12,
+            ticket13, ticket14, ticket15, ticket16);
 
         // ── 5. Knowledge Articles ─────────────────────────────────────────────
         var article1 = new KnowledgeArticle

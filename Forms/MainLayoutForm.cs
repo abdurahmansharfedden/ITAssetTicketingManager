@@ -12,6 +12,7 @@ public partial class MainLayoutForm : Form
     public MainLayoutForm()
     {
         InitializeComponent();
+        try { this.Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { /* Ignore if it fails */ }
         ApplyCustomRendering();
         InitializeNavigation();
 
