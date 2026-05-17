@@ -16,6 +16,7 @@ public partial class AddEmployeeForm : Form
     {
         _context = context;
         InitializeComponent();
+        DialogScaler.Scale(this, 1.25f);
     }
 
     private void OnSaveClicked(object? sender, EventArgs e)
@@ -47,3 +48,4 @@ public partial class AddEmployeeForm : Form
     private void btnSave_MouseEnter(object? sender, EventArgs e) => btnSave.BackColor = ColAccentHover;
     private void btnSave_MouseLeave(object? sender, EventArgs e) => btnSave.BackColor = ColAccent;
 }
+

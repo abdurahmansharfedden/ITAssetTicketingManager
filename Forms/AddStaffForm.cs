@@ -14,6 +14,7 @@ public partial class AddStaffForm : Form
     {
         _context = context;
         InitializeComponent();
+        DialogScaler.Scale(this, 1.25f);
         
         cmbRole.DataSource = Enum.GetValues(typeof(StaffRole));
     }
@@ -52,3 +53,4 @@ public partial class AddStaffForm : Form
     private void btnSave_MouseEnter(object? sender, EventArgs e) => btnSave.BackColor = ColAccentHover;
     private void btnSave_MouseLeave(object? sender, EventArgs e) => btnSave.BackColor = ColAccent;
 }
+

@@ -13,6 +13,8 @@ partial class AddAssetForm
     private System.Windows.Forms.Label lblName;
     private System.Windows.Forms.Label lblCategory;
     private System.Windows.Forms.Label lblStatus;
+    private System.Windows.Forms.Label lblQuantity;
+    private System.Windows.Forms.NumericUpDown numQuantity;
     private System.Windows.Forms.Label lblEmp;
     private System.Windows.Forms.Panel pnl;
 
@@ -36,10 +38,13 @@ partial class AddAssetForm
         this.lblName = new System.Windows.Forms.Label();
         this.lblCategory = new System.Windows.Forms.Label();
         this.lblStatus = new System.Windows.Forms.Label();
+        this.lblQuantity = new System.Windows.Forms.Label();
+        this.numQuantity = new System.Windows.Forms.NumericUpDown();
         this.lblEmp = new System.Windows.Forms.Label();
         this.pnl = new System.Windows.Forms.Panel();
         
         this.pnl.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)(this.numQuantity)).BeginInit();
         this.SuspendLayout();
 
         // 
@@ -100,18 +105,36 @@ partial class AddAssetForm
         this.cmbStatus.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
 
         // 
+        // lblQuantity
+        // 
+        this.lblQuantity.Text = "Quantity";
+        this.lblQuantity.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
+        this.lblQuantity.ForeColor = System.Drawing.Color.FromArgb(120, 130, 148);
+        this.lblQuantity.AutoSize = true;
+        this.lblQuantity.Location = new System.Drawing.Point(32, 220);
+
+        // 
+        // numQuantity
+        // 
+        this.numQuantity.Location = new System.Drawing.Point(32, 240);
+        this.numQuantity.Size = new System.Drawing.Size(250, 30);
+        this.numQuantity.Minimum = 1;
+        this.numQuantity.Maximum = 999;
+        this.numQuantity.Value = 1;
+
+        // 
         // lblEmp
         // 
         this.lblEmp.Text = "Assigned Employee";
         this.lblEmp.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
         this.lblEmp.ForeColor = System.Drawing.Color.FromArgb(120, 130, 148);
         this.lblEmp.AutoSize = true;
-        this.lblEmp.Location = new System.Drawing.Point(32, 240);
+        this.lblEmp.Location = new System.Drawing.Point(32, 290);
 
         // 
         // cmbAssignedEmp
         // 
-        this.cmbAssignedEmp.Location = new System.Drawing.Point(32, 260);
+        this.cmbAssignedEmp.Location = new System.Drawing.Point(32, 310);
         this.cmbAssignedEmp.Size = new System.Drawing.Size(520, 30);
         this.cmbAssignedEmp.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
 
@@ -126,7 +149,7 @@ partial class AddAssetForm
         this.btnSave.FlatAppearance.BorderSize = 0;
         this.btnSave.Cursor = System.Windows.Forms.Cursors.Hand;
         this.btnSave.Size = new System.Drawing.Size(150, 40);
-        this.btnSave.Location = new System.Drawing.Point(32, 330);
+        this.btnSave.Location = new System.Drawing.Point(32, 380);
         this.btnSave.Click += new System.EventHandler(this.OnSaveClicked);
         this.btnSave.MouseEnter += new System.EventHandler(this.btnSave_MouseEnter);
         this.btnSave.MouseLeave += new System.EventHandler(this.btnSave_MouseLeave);
@@ -143,6 +166,8 @@ partial class AddAssetForm
         this.pnl.Controls.Add(this.cmbCategory);
         this.pnl.Controls.Add(this.lblStatus);
         this.pnl.Controls.Add(this.cmbStatus);
+        this.pnl.Controls.Add(this.lblQuantity);
+        this.pnl.Controls.Add(this.numQuantity);
         this.pnl.Controls.Add(this.lblEmp);
         this.pnl.Controls.Add(this.cmbAssignedEmp);
         this.pnl.Controls.Add(this.btnSave);
@@ -155,13 +180,14 @@ partial class AddAssetForm
         this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
         this.MaximizeBox = false;
         this.BackColor = System.Drawing.Color.White;
-        this.Size = new System.Drawing.Size(600, 450);
+        this.Size = new System.Drawing.Size(600, 500);
         this.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
         
         this.Controls.Add(this.pnl);
 
         this.pnl.ResumeLayout(false);
         this.pnl.PerformLayout();
+        ((System.ComponentModel.ISupportInitialize)(this.numQuantity)).EndInit();
         this.ResumeLayout(false);
     }
 }

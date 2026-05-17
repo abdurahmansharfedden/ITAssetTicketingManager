@@ -73,52 +73,9 @@ public partial class TicketEntryUserControl : UserControl
         cmbCategory.DataSource = Enum.GetValues(typeof(TicketCategory));
         cmbPriority.DataSource = Enum.GetValues(typeof(TicketPriority));
         
-        cmbPriority.SelectedIndexChanged += OnPriorityChanged;
-
         // Clear selection initially
         cmbCategory.SelectedIndex = -1;
         cmbPriority.SelectedItem = TicketPriority.Medium;
-    }
-
-    private void OnPriorityChanged(object? sender, EventArgs e)
-    {
-        if (cmbPriority.SelectedItem == null) return;
-        
-        var priority = (TicketPriority)cmbPriority.SelectedItem;
-        cmbExpectedTime.Items.Clear();
-        
-        if (priority == TicketPriority.Critical)
-        {
-            cmbExpectedTime.Items.Add("1 Hour");
-            cmbExpectedTime.Items.Add("4 Hours");
-            cmbExpectedTime.Items.Add("1 Day");
-            cmbExpectedTime.Items.Add("2 Days");
-            cmbExpectedTime.Items.Add("3 Days");
-        }
-        else if (priority == TicketPriority.High)
-        {
-            cmbExpectedTime.Items.Add("4 Hours");
-            cmbExpectedTime.Items.Add("1 Day");
-            cmbExpectedTime.Items.Add("3 Days");
-            cmbExpectedTime.Items.Add("1 Week");
-        }
-        else if (priority == TicketPriority.Medium)
-        {
-            cmbExpectedTime.Items.Add("1 Day");
-            cmbExpectedTime.Items.Add("3 Days");
-            cmbExpectedTime.Items.Add("1 Week");
-            cmbExpectedTime.Items.Add("2 Weeks");
-        }
-        else
-        {
-            cmbExpectedTime.Items.Add("3 Days");
-            cmbExpectedTime.Items.Add("1 Week");
-            cmbExpectedTime.Items.Add("2 Weeks");
-            cmbExpectedTime.Items.Add("1 Month");
-        }
-        
-        if (cmbExpectedTime.Items.Count > 0)
-            cmbExpectedTime.SelectedIndex = 0;
     }
 
     private void OnCategoryChanged(object? sender, EventArgs e)
@@ -177,16 +134,34 @@ public partial class TicketEntryUserControl : UserControl
             return;
         }
 
-        // 2. Create the Ticket Object
+        // 2. Validate SLA & Create the Ticket Object
         var requester = _context.Employees.Find(selectedEmployee.Id);
+        var priority = (TicketPriority)cmbPriority.SelectedItem!;
+
+        TimeSpan requestedTime = TimeSpan.FromDays((double)numExpectedDays.Value) + TimeSpan.FromHours((double)numExpectedHours.Value);
+        
+        TimeSpan maxTime = priority switch
+        {
+            TicketPriority.Critical => TimeSpan.FromDays(3),
+            TicketPriority.High => TimeSpan.FromDays(7),
+            TicketPriority.Medium => TimeSpan.FromDays(14),
+            _ => TimeSpan.FromDays(30)
+        };
+        
+        if (requestedTime > maxTime)
+        {
+            MessageBox.Show($"The requested time exceeds the maximum allowed SLA ({maxTime.TotalDays} days) for {priority} priority.", "SLA Violation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+
         var newTicket = new Ticket
         {
             Id = _context.Tickets.Count > 0 ? _context.Tickets.Max(t => t.Id) + 1 : 1,
             Title = txtTitle.Text.Trim(),
             Description = rtbDescription.Text.Trim(),
             Category = (TicketCategory)cmbCategory.SelectedItem,
-            Priority = (TicketPriority)cmbPriority.SelectedItem!,
-            ExpectedResolutionTime = cmbExpectedTime.SelectedItem?.ToString() ?? "",
+            Priority = priority,
+            ExpectedResolutionTime = $"{numExpectedDays.Value} Days, {numExpectedHours.Value} Hours",
             RequesterEmployeeId = selectedEmployee.Id,
             RequesterEmployee = requester!,
             Status = TicketStatus.Open,

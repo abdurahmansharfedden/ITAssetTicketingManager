@@ -27,6 +27,7 @@ public partial class AddAssetForm : Form
         _currentUserId = currentUserId;
 
         InitializeComponent();
+        DialogScaler.Scale(this, 1.25f);
         LoadData();
     }
 
@@ -63,16 +64,21 @@ public partial class AddAssetForm : Form
         // Set staff ID for the audit interceptor
         _context.CurrentStaffId = _currentUserId;
 
-        var newAsset = new Asset
-        {
-            AssetTag           = $"TAG-{Guid.NewGuid().ToString().Substring(0, 8).ToUpper()}",
-            MakeModel          = makeModel,
-            Category           = (AssetCategory)cmbCategory.SelectedItem!,
-            Status             = (AssetStatus)cmbStatus.SelectedItem!,
-            AssignedEmployeeId = (int?)cmbAssignedEmp.SelectedValue
-        };
+        int quantity = (int)numQuantity.Value;
 
-        _context.Assets.Add(newAsset);
+        for (int i = 0; i < quantity; i++)
+        {
+            var newAsset = new Asset
+            {
+                AssetTag           = $"TAG-{Guid.NewGuid().ToString().Substring(0, 8).ToUpper()}",
+                MakeModel          = makeModel,
+                Category           = (AssetCategory)cmbCategory.SelectedItem!,
+                Status             = (AssetStatus)cmbStatus.SelectedItem!,
+                AssignedEmployeeId = (int?)cmbAssignedEmp.SelectedValue
+            };
+
+            _context.Assets.Add(newAsset);
+        }
         _context.SaveChanges();
 
         DialogResult = DialogResult.OK;
@@ -82,3 +88,4 @@ public partial class AddAssetForm : Form
     private void btnSave_MouseEnter(object? sender, EventArgs e) => btnSave.BackColor = ColAccentHover;
     private void btnSave_MouseLeave(object? sender, EventArgs e) => btnSave.BackColor = ColAccent;
 }
+

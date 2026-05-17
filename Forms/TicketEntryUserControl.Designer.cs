@@ -11,7 +11,10 @@ partial class TicketEntryUserControl
     private System.Windows.Forms.Label lblRequester;
     private System.Windows.Forms.Label lblPriority;
     private System.Windows.Forms.Label lblExpectedTime;
-    private System.Windows.Forms.ComboBox cmbExpectedTime;
+    private System.Windows.Forms.NumericUpDown numExpectedDays;
+    private System.Windows.Forms.Label lblExpectedDays;
+    private System.Windows.Forms.NumericUpDown numExpectedHours;
+    private System.Windows.Forms.Label lblExpectedHours;
     private System.Windows.Forms.RichTextBox rtbDescription;
     private System.Windows.Forms.Button btnSubmit;
     private System.Windows.Forms.FlowLayoutPanel flpSOPs;
@@ -47,7 +50,10 @@ partial class TicketEntryUserControl
         cmbPriority = new ComboBox();
         lblPriority = new Label();
         lblExpectedTime = new Label();
-        cmbExpectedTime = new ComboBox();
+        numExpectedDays = new NumericUpDown();
+        lblExpectedDays = new Label();
+        numExpectedHours = new NumericUpDown();
+        lblExpectedHours = new Label();
         rtbDescription = new RichTextBox();
         btnSubmit = new Button();
         flpSOPs = new FlowLayoutPanel();
@@ -64,6 +70,8 @@ partial class TicketEntryUserControl
         cardRight = new Panel();
         dividerRight = new Panel();
         lblHeaderRight = new Label();
+        ((System.ComponentModel.ISupportInitialize)numExpectedDays).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)numExpectedHours).BeginInit();
         ((System.ComponentModel.ISupportInitialize)split).BeginInit();
         split.Panel1.SuspendLayout();
         split.Panel2.SuspendLayout();
@@ -155,17 +163,43 @@ partial class TicketEntryUserControl
         lblExpectedTime.TabIndex = 8;
         lblExpectedTime.Text = "Expected Time";
         // 
-        // cmbExpectedTime
+        // lblExpectedDays
         // 
-        cmbExpectedTime.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-        cmbExpectedTime.BackColor = Color.FromArgb(248, 249, 251);
-        cmbExpectedTime.DropDownStyle = ComboBoxStyle.DropDownList;
-        cmbExpectedTime.FlatStyle = FlatStyle.Flat;
-        cmbExpectedTime.Font = new Font("Segoe UI", 10.5F);
-        cmbExpectedTime.Location = new Point(0, 260);
-        cmbExpectedTime.Name = "cmbExpectedTime";
-        cmbExpectedTime.Size = new Size(312, 31);
-        cmbExpectedTime.TabIndex = 9;
+        lblExpectedDays.AutoSize = true;
+        lblExpectedDays.Font = new Font("Segoe UI", 8F);
+        lblExpectedDays.ForeColor = Color.FromArgb(120, 130, 148);
+        lblExpectedDays.Location = new Point(0, 264);
+        lblExpectedDays.Name = "lblExpectedDays";
+        lblExpectedDays.Size = new Size(33, 13);
+        lblExpectedDays.TabIndex = 10;
+        lblExpectedDays.Text = "Days";
+        // 
+        // numExpectedDays
+        // 
+        numExpectedDays.Location = new Point(36, 260);
+        numExpectedDays.Name = "numExpectedDays";
+        numExpectedDays.Size = new Size(60, 26);
+        numExpectedDays.TabIndex = 11;
+        numExpectedDays.Maximum = 365;
+        // 
+        // lblExpectedHours
+        // 
+        lblExpectedHours.AutoSize = true;
+        lblExpectedHours.Font = new Font("Segoe UI", 8F);
+        lblExpectedHours.ForeColor = Color.FromArgb(120, 130, 148);
+        lblExpectedHours.Location = new Point(106, 264);
+        lblExpectedHours.Name = "lblExpectedHours";
+        lblExpectedHours.Size = new Size(38, 13);
+        lblExpectedHours.TabIndex = 12;
+        lblExpectedHours.Text = "Hours";
+        // 
+        // numExpectedHours
+        // 
+        numExpectedHours.Location = new Point(148, 260);
+        numExpectedHours.Name = "numExpectedHours";
+        numExpectedHours.Size = new Size(60, 26);
+        numExpectedHours.TabIndex = 13;
+        numExpectedHours.Maximum = 23;
         // 
         // rtbDescription
         // 
@@ -262,7 +296,10 @@ partial class TicketEntryUserControl
         contentLeft.Controls.Add(lblPriority);
         contentLeft.Controls.Add(cmbPriority);
         contentLeft.Controls.Add(lblExpectedTime);
-        contentLeft.Controls.Add(cmbExpectedTime);
+        contentLeft.Controls.Add(lblExpectedDays);
+        contentLeft.Controls.Add(numExpectedDays);
+        contentLeft.Controls.Add(lblExpectedHours);
+        contentLeft.Controls.Add(numExpectedHours);
         contentLeft.Controls.Add(lblDescription);
         contentLeft.Controls.Add(rtbWrapper);
         contentLeft.Dock = DockStyle.Fill;
@@ -393,6 +430,8 @@ partial class TicketEntryUserControl
         Size = new Size(1331, 492);
         split.Panel1.ResumeLayout(false);
         split.Panel2.ResumeLayout(false);
+        ((System.ComponentModel.ISupportInitialize)numExpectedDays).EndInit();
+        ((System.ComponentModel.ISupportInitialize)numExpectedHours).EndInit();
         ((System.ComponentModel.ISupportInitialize)split).EndInit();
         split.ResumeLayout(false);
         cardLeft.ResumeLayout(false);

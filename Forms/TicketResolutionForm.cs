@@ -19,6 +19,7 @@ public partial class TicketResolutionForm : Form
             .First(t => t.Id == ticketId);
 
         InitializeComponent();
+        DialogScaler.Scale(this, 1.25f);
         
         lblHeader.Text = $"Ticket #{_ticket.Id} - {_ticket.Title}";
         lblInfo.Text = $"Requested by: {_ticket.RequesterEmployee.FullName}\nReported Issue: {_ticket.Description}";

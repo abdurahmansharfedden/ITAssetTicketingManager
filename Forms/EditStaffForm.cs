@@ -19,6 +19,7 @@ public partial class EditStaffForm : Form
         _staffId = staffId;
 
         InitializeComponent();
+        DialogScaler.Scale(this, 1.25f);
 
         cmbRole.DataSource = Enum.GetValues(typeof(StaffRole));
 
@@ -122,3 +123,4 @@ public partial class EditStaffForm : Form
     private void btnDelete_MouseEnter(object? sender, EventArgs e) { if (btnDelete.Enabled) btnDelete.BackColor = ColDangerHover; }
     private void btnDelete_MouseLeave(object? sender, EventArgs e) { if (btnDelete.Enabled) btnDelete.BackColor = ColDanger; }
 }
+

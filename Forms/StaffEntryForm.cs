@@ -17,6 +17,7 @@ public partial class StaffEntryForm : Form
     {
         _context = context;
         InitializeComponent();
+        DialogScaler.Scale(this, 1.25f);
         LoadRoles();
     }
 
@@ -61,3 +62,4 @@ public partial class StaffEntryForm : Form
     
     private void btnCancel_Click(object? sender, EventArgs e) => Close();
 }
+

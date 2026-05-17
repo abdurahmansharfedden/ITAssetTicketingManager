@@ -14,6 +14,7 @@ public partial class AddArticleForm : Form
     {
         _context = context;
         InitializeComponent();
+        DialogScaler.Scale(this, 1.25f);
 
         cmbCategory.DataSource = Enum.GetValues(typeof(TicketCategory));
 
@@ -66,3 +67,4 @@ public partial class AddArticleForm : Form
     private void btnSave_MouseEnter(object? sender, EventArgs e) => btnSave.BackColor = ColAccentHover;
     private void btnSave_MouseLeave(object? sender, EventArgs e) => btnSave.BackColor = ColAccent;
 }
+

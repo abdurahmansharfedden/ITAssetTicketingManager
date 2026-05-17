@@ -35,6 +35,7 @@ public partial class AssetDetailsForm : Form
         _currentUserId = currentUserId;
 
         InitializeComponent();
+        DialogScaler.Scale(this, 1.25f);
         ConfigureGrid();
         LoadData();
     }
@@ -191,3 +192,4 @@ public partial class AssetDetailsForm : Form
     private void btnSave_MouseEnter(object? sender, EventArgs e) => btnSave.BackColor = ColAccentHover;
     private void btnSave_MouseLeave(object? sender, EventArgs e) => btnSave.BackColor = ColAccent;
 }
+

@@ -21,6 +21,7 @@ public partial class EmployeeDetailsForm : Form
         _employeeId = employeeId;
         
         InitializeComponent();
+        DialogScaler.Scale(this, 1.25f);
         LoadData();
     }
 
@@ -97,3 +98,4 @@ public partial class EmployeeDetailsForm : Form
     private void btnDelete_MouseEnter(object? sender, EventArgs e) => btnDelete.BackColor = ColDangerHover;
     private void btnDelete_MouseLeave(object? sender, EventArgs e) => btnDelete.BackColor = ColDanger;
 }
+
