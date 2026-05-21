@@ -3,10 +3,15 @@ namespace ITAssetTicketingManager.Models;
 /// <summary>Physical/logical category of an IT asset.</summary>
 public enum AssetCategory
 {
-    Workstation,
-    NetworkGear,
+    Desktop,
+    Laptop,
     Server,
-    Peripheral
+    StorageDevice,
+    Printer,
+    Displays,
+    Peripheral,
+    SoftwareLicense,
+    NetworkGear
 }
 
 /// <summary>Current lifecycle state of an asset.

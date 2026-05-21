@@ -35,6 +35,7 @@ public partial class AddAssetForm : Form
     {
         // Setup dropdowns
         cmbCategory.DataSource = Enum.GetValues(typeof(AssetCategory));
+        cmbCategory.SelectedIndexChanged += cmbCategory_SelectedIndexChanged;
         
         cmbStatus.DataSource   = Enum.GetValues(typeof(AssetStatus));
         cmbStatus.SelectedItem = AssetStatus.Storage; // Default to Storage
@@ -49,6 +50,119 @@ public partial class AddAssetForm : Form
         cmbAssignedEmp.DisplayMember = "Name";
         cmbAssignedEmp.ValueMember = "Id";
         cmbAssignedEmp.SelectedIndex = 0; // Default to Unassigned
+
+        cmbCategory_SelectedIndexChanged(null, EventArgs.Empty);
+    }
+
+    private void cmbCategory_SelectedIndexChanged(object? sender, EventArgs e)
+    {
+        // Clear previous dynamic fields
+        pnlDynamicFields.Controls.Clear();
+
+        if (cmbCategory.SelectedItem == null) return;
+        var category = (AssetCategory)cmbCategory.SelectedItem;
+
+        int currentY = 0;
+        
+        void AddField(string labelText, string controlName, bool isCombobox = false, string[]? options = null)
+        {
+            var lbl = new Label
+            {
+                Text = labelText,
+                Font = new Font("Segoe UI", 8.5F, FontStyle.Bold),
+                ForeColor = Color.FromArgb(120, 130, 148),
+                Location = new Point(0, currentY),
+                AutoSize = true
+            };
+            pnlDynamicFields.Controls.Add(lbl);
+
+            Control input;
+            if (isCombobox && options != null)
+            {
+                var cmb = new ComboBox
+                {
+                    Name = controlName,
+                    Location = new Point(0, currentY + 20),
+                    Size = new Size(250, 30),
+                    DropDownStyle = ComboBoxStyle.DropDown,
+                    Tag = labelText
+                };
+                cmb.Items.AddRange(options);
+                input = cmb;
+            }
+            else
+            {
+                input = new TextBox
+                {
+                    Name = controlName,
+                    Location = new Point(0, currentY + 20),
+                    Size = new Size(520, 30),
+                    BorderStyle = BorderStyle.FixedSingle,
+                    Tag = labelText
+                };
+            }
+            
+            pnlDynamicFields.Controls.Add(input);
+            currentY += 60;
+        }
+
+        switch (category)
+        {
+            case AssetCategory.Desktop:
+                AddField("CPU Model", "txtCPU");
+                AddField("RAM Capacity", "txtRAM");
+                AddField("Storage Capacity & Type", "txtStorage");
+                break;
+            case AssetCategory.Laptop:
+                AddField("CPU Model", "txtCPU");
+                AddField("RAM Capacity", "txtRAM");
+                AddField("Storage Capacity & Type", "txtStorage");
+                AddField("Screen Size", "txtScreen");
+                break;
+            case AssetCategory.Server:
+                AddField("CPU Details", "txtCPU");
+                AddField("RAM Capacity", "txtRAM");
+                AddField("Storage Array / RAID Setup", "txtStorage");
+                break;
+            case AssetCategory.StorageDevice:
+                AddField("Total Capacity", "txtCapacity");
+                AddField("Type", "txtType");
+                break;
+            case AssetCategory.Printer:
+                AddField("Print Technology", "cmbPrintTech", true, new[] { "Laser", "Inkjet", "Thermal" });
+                AddField("Output Type", "cmbOutput", true, new[] { "Color", "Monochrome" });
+                AddField("Printer Type", "txtType");
+                break;
+            case AssetCategory.Displays:
+                AddField("Resolution", "txtRes");
+                AddField("Panel Size", "txtSize");
+                break;
+            case AssetCategory.Peripheral:
+                AddField("Connection Type", "cmbConn", true, new[] { "Wired", "Wireless USB", "Bluetooth" });
+                AddField("Power Source", "txtPower");
+                break;
+            case AssetCategory.SoftwareLicense:
+                AddField("Software", "txtSoftware");
+                AddField("License Key", "txtKey");
+                AddField("Seat Count", "txtSeats");
+                AddField("Expiration/Renewal Date", "txtExp");
+                break;
+        }
+
+        pnlDynamicFields.Height = currentY;
+
+        // Reposition everything below
+        int startY = pnlDynamicFields.Bottom + 10;
+        lblQuantity.Top = startY;
+        numQuantity.Top = startY + 20;
+        
+        lblEmp.Top = startY + 70;
+        cmbAssignedEmp.Top = startY + 90;
+        
+        btnSave.Top = startY + 160;
+        
+        // Update Form Height
+        this.ClientSize = new Size(this.ClientSize.Width, btnSave.Bottom + 32);
     }
 
     private void OnSaveClicked(object? sender, EventArgs e)
@@ -64,6 +178,17 @@ public partial class AddAssetForm : Form
         // Set staff ID for the audit interceptor
         _context.CurrentStaffId = _currentUserId;
 
+        // Serialize dynamic fields
+        var detailsDict = new Dictionary<string, string>();
+        foreach (Control c in pnlDynamicFields.Controls)
+        {
+            if (c is TextBox txt && txt.Tag != null)
+                detailsDict[txt.Tag.ToString()!] = txt.Text;
+            else if (c is ComboBox cmb && cmb.Tag != null)
+                detailsDict[cmb.Tag.ToString()!] = cmb.Text;
+        }
+        string detailsJson = System.Text.Json.JsonSerializer.Serialize(detailsDict);
+
         int quantity = (int)numQuantity.Value;
 
         for (int i = 0; i < quantity; i++)
@@ -74,7 +199,8 @@ public partial class AddAssetForm : Form
                 MakeModel          = makeModel,
                 Category           = (AssetCategory)cmbCategory.SelectedItem!,
                 Status             = (AssetStatus)cmbStatus.SelectedItem!,
-                AssignedEmployeeId = (int?)cmbAssignedEmp.SelectedValue
+                AssignedEmployeeId = (int?)cmbAssignedEmp.SelectedValue,
+                AdditionalDetails  = detailsJson
             };
 
             _context.Assets.Add(newAsset);

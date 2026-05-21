@@ -17,6 +17,7 @@ partial class AddAssetForm
     private System.Windows.Forms.NumericUpDown numQuantity;
     private System.Windows.Forms.Label lblEmp;
     private System.Windows.Forms.Panel pnl;
+    private System.Windows.Forms.Panel pnlDynamicFields;
 
     protected override void Dispose(bool disposing)
     {
@@ -42,6 +43,7 @@ partial class AddAssetForm
         this.numQuantity = new System.Windows.Forms.NumericUpDown();
         this.lblEmp = new System.Windows.Forms.Label();
         this.pnl = new System.Windows.Forms.Panel();
+        this.pnlDynamicFields = new System.Windows.Forms.Panel();
         
         this.pnl.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)(this.numQuantity)).BeginInit();
@@ -155,6 +157,12 @@ partial class AddAssetForm
         this.btnSave.MouseLeave += new System.EventHandler(this.btnSave_MouseLeave);
 
         // 
+        // pnlDynamicFields
+        // 
+        this.pnlDynamicFields.Location = new System.Drawing.Point(32, 210);
+        this.pnlDynamicFields.Size = new System.Drawing.Size(520, 10);
+
+        // 
         // pnl
         // 
         this.pnl.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -166,6 +174,7 @@ partial class AddAssetForm
         this.pnl.Controls.Add(this.cmbCategory);
         this.pnl.Controls.Add(this.lblStatus);
         this.pnl.Controls.Add(this.cmbStatus);
+        this.pnl.Controls.Add(this.pnlDynamicFields);
         this.pnl.Controls.Add(this.lblQuantity);
         this.pnl.Controls.Add(this.numQuantity);
         this.pnl.Controls.Add(this.lblEmp);
@@ -180,7 +189,7 @@ partial class AddAssetForm
         this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
         this.MaximizeBox = false;
         this.BackColor = System.Drawing.Color.White;
-        this.Size = new System.Drawing.Size(600, 500);
+        this.ClientSize = new System.Drawing.Size(600, 500);
         this.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
         
         this.Controls.Add(this.pnl);

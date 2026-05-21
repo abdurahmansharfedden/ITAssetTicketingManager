@@ -28,6 +28,9 @@ public class Asset
     [Required]
     public AssetStatus Status { get; set; }
 
+    /// <summary>Stores JSON-serialized category-specific details.</summary>
+    public string AdditionalDetails { get; set; } = string.Empty;
+
     // ── Nullable FK: asset may be unassigned ──────────────────────────────
     public int? AssignedEmployeeId { get; set; }
 

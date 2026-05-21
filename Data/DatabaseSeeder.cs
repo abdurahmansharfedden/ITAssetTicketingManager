@@ -109,7 +109,7 @@ public static class DatabaseSeeder
             Id               = 1,
             AssetTag         = "WS-0001",
             MakeModel        = "Dell XPS 15 (9530)",
-            Category         = AssetCategory.Workstation,
+            Category         = AssetCategory.Desktop,
             Status           = AssetStatus.Deployed,
             AssignedEmployeeId = emp1.Id,
             AssignedEmployee = emp1,
@@ -119,7 +119,7 @@ public static class DatabaseSeeder
             Id               = 2,
             AssetTag         = "WS-0002",
             MakeModel        = "Lenovo ThinkPad X1 Carbon Gen 11",
-            Category         = AssetCategory.Workstation,
+            Category         = AssetCategory.Desktop,
             Status           = AssetStatus.Deployed,
             AssignedEmployeeId = emp2.Id,
             AssignedEmployee = emp2,
@@ -129,7 +129,7 @@ public static class DatabaseSeeder
             Id               = 3,
             AssetTag         = "WS-0003",
             MakeModel        = "Apple MacBook Pro 14\" M3",
-            Category         = AssetCategory.Workstation,
+            Category         = AssetCategory.Desktop,
             Status           = AssetStatus.Deployed,
             AssignedEmployeeId = emp3.Id,
             AssignedEmployee = emp3,
@@ -139,7 +139,7 @@ public static class DatabaseSeeder
             Id               = 4,
             AssetTag         = "WS-0004",
             MakeModel        = "HP EliteBook 840 G10",
-            Category         = AssetCategory.Workstation,
+            Category         = AssetCategory.Desktop,
             Status           = AssetStatus.Deployed,
             AssignedEmployeeId = emp5.Id,
             AssignedEmployee = emp5,
@@ -191,7 +191,7 @@ public static class DatabaseSeeder
             Id        = 9,
             AssetTag  = "WS-0005",
             MakeModel = "Dell Latitude 5540",
-            Category  = AssetCategory.Workstation,
+            Category  = AssetCategory.Desktop,
             Status    = AssetStatus.Storage,
         };
         var asset10 = new Asset
@@ -199,7 +199,7 @@ public static class DatabaseSeeder
             Id        = 10,
             AssetTag  = "WS-0006",
             MakeModel = "HP ZBook Fury 16 G10",
-            Category  = AssetCategory.Workstation,
+            Category  = AssetCategory.Desktop,
             Status    = AssetStatus.Storage,
         };
         var asset11 = new Asset
@@ -225,7 +225,7 @@ public static class DatabaseSeeder
             Id        = 13,
             AssetTag  = "WS-0007",
             MakeModel = "Apple MacBook Air 13\" M2",
-            Category  = AssetCategory.Workstation,
+            Category  = AssetCategory.Desktop,
             Status    = AssetStatus.InRepair,
         };
         var asset14 = new Asset
