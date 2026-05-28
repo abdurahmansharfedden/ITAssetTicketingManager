@@ -18,6 +18,68 @@ public partial class TicketEntryUserControl : UserControl
     public TicketEntryUserControl()
     {
         InitializeComponent();
+<<<<<<< Updated upstream
+=======
+        this.contentLeft.Resize += ContentLeft_Resize;
+        cmbRequester.SelectedIndexChanged += OnRequesterChanged;
+        cmbPriority.SelectedIndexChanged += OnPriorityChanged;
+    }
+
+    private void OnRequesterChanged(object? sender, EventArgs e)
+    {
+        if (_context == null)
+            return;
+
+        if (cmbRequester.SelectedItem is not EmployeeItem selectedEmployee)
+        {
+            cmbPriority.SelectedIndex = (int)TicketPriority.Medium;
+            return;
+        }
+
+        var employee = _context.Employees.Find(selectedEmployee.Id);
+        if (employee != null)
+        {
+            var priority = JobTitleHelper.GetPriorityForJobTitle(employee.JobTitle);
+            cmbPriority.SelectedIndex = (int)priority;
+        }
+    }
+
+    private void OnPriorityChanged(object? sender, EventArgs e)
+    {
+        if (cmbPriority.SelectedIndex < 0) return;
+        var priority = (TicketPriority)cmbPriority.SelectedIndex;
+
+        var (days, hours) = priority switch
+        {
+            TicketPriority.Critical => (1, 0),
+            TicketPriority.High => (2, 0),
+            TicketPriority.Medium => (3, 0),
+            TicketPriority.Low => (7, 0),
+            _ => (14, 0)
+        };
+
+        numExpectedDays.Value = days;
+        numExpectedHours.Value = hours;
+    }
+
+    private void ContentLeft_Resize(object? sender, EventArgs e)
+    {
+        if (txtTitle == null || cmbCategory == null || cmbPriority == null || lblPriority == null) return;
+        
+        int gap = 20;
+        int totalWidth = contentLeft.Width;
+        int halfWidth = (totalWidth - gap) / 2;
+        
+        if (halfWidth > 0)
+        {
+            cmbRequester.Width = totalWidth;
+            cmbCategory.Width = halfWidth;
+            
+            lblPriority.Left = cmbCategory.Right + gap;
+            cmbPriority.Left = cmbCategory.Right + gap;
+            cmbPriority.Width = halfWidth;
+        }
+>>>>>>> Stashed changes
     }
 
     private void DrawCardBorder(object? sender, PaintEventArgs e)
@@ -31,13 +93,30 @@ public partial class TicketEntryUserControl : UserControl
     {
         _context = context;
 
+<<<<<<< Updated upstream
         // Populate Categories and Priorities
+=======
+        // Populate Categories and Priorities first
+>>>>>>> Stashed changes
         cmbCategory.DataSource = Enum.GetValues(typeof(TicketCategory));
         cmbPriority.DataSource = Enum.GetValues(typeof(TicketPriority));
         
         // Clear selection initially
         cmbCategory.SelectedIndex = -1;
         cmbPriority.SelectedItem = TicketPriority.Medium;
+<<<<<<< Updated upstream
+=======
+
+        // Populate Requester dropdown last
+        var employees = context.Employees
+            .OrderBy(emp => emp.FullName)
+            .Select(emp => new EmployeeItem { Id = emp.Id, Name = emp.FullName })
+            .ToList();
+        cmbRequester.DataSource = employees;
+        cmbRequester.DisplayMember = "Name";
+        cmbRequester.ValueMember = "Id";
+        cmbRequester.SelectedIndex = -1;
+>>>>>>> Stashed changes
     }
 
     private void OnCategoryChanged(object? sender, EventArgs e)
@@ -90,14 +169,49 @@ public partial class TicketEntryUserControl : UserControl
             return;
         }
 
+<<<<<<< Updated upstream
         // 2. Create the Ticket Object
+=======
+        if (cmbRequester.SelectedItem is not EmployeeItem selectedEmployee)
+        {
+            MessageBox.Show("Please select the requesting employee.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+
+        // 2. Validate SLA & Create the Ticket Object
+        var requester = _context.Employees.Find(selectedEmployee.Id);
+        var priority = (TicketPriority)cmbPriority.SelectedItem!;
+
+        TimeSpan requestedTime = TimeSpan.FromDays((double)numExpectedDays.Value) + TimeSpan.FromHours((double)numExpectedHours.Value);
+        
+        TimeSpan maxTime = priority switch
+        {
+            TicketPriority.Critical => TimeSpan.FromDays(1),
+            TicketPriority.High => TimeSpan.FromDays(2),
+            TicketPriority.Medium => TimeSpan.FromDays(3),
+            _ => TimeSpan.FromDays(7)
+        };
+        
+        if (requestedTime > maxTime)
+        {
+            MessageBox.Show($"The requested time exceeds the maximum allowed SLA ({maxTime.TotalDays} days) for {priority} priority.", "SLA Violation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+
+>>>>>>> Stashed changes
         var newTicket = new Ticket
         {
             Title = txtTitle.Text.Trim(),
             Description = rtbDescription.Text.Trim(),
             Category = (TicketCategory)cmbCategory.SelectedItem,
+<<<<<<< Updated upstream
             Priority = (TicketPriority)cmbPriority.SelectedItem!,
             RequesterEmployeeId = 1,
+=======
+            Priority = priority,
+            ExpectedResolutionTime = $"{numExpectedDays.Value} Days, {numExpectedHours.Value} Hours",
+            RequesterEmployeeId = selectedEmployee.Id,
+>>>>>>> Stashed changes
             Status = TicketStatus.Open,
             CreatedAt = DateTime.UtcNow
         };
@@ -106,6 +220,23 @@ public partial class TicketEntryUserControl : UserControl
         try
         {
             _context.Tickets.Add(newTicket);
+<<<<<<< Updated upstream
+=======
+
+            // Log ticket creation to audit trail
+            var staffId = ITAssetTicketingManager.Security.SessionManager.CurrentUser?.Id ?? 0;
+            _context.TicketLogs.Add(new TicketHistoryLog
+            {
+                Ticket             = newTicket,
+                PerformedByStaffId = staffId,
+                Timestamp          = DateTime.UtcNow,
+                ActionType         = "Created",
+                PreviousState      = null,
+                NewState           = "Open",
+                SystemNote         = $"Ticket '{newTicket.Title}' created with {newTicket.Priority} priority."
+            });
+
+>>>>>>> Stashed changes
             _context.SaveChanges();
 
             MessageBox.Show("Support ticket has been created and logged.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);

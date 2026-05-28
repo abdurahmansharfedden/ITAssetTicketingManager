@@ -124,11 +124,13 @@ public partial class EmployeeRosterUserControl : UserControl
             .Include(e => e.AssignedAssets)
             .Include(e => e.SubmittedTickets)
             .OrderBy(e => e.FullName)
+            .AsEnumerable()
             .Select(e => new
             {
                 ID             = e.Id,
                 Name           = e.FullName,
                 Department     = e.Department,
+                JobTitle       = e.JobTitle,
                 Email          = e.Email,
                 Devices        = e.AssignedAssets.Count,
                 ActiveTickets  = e.SubmittedTickets.Count(t => t.Status != TicketStatus.Resolved),
@@ -143,21 +145,24 @@ public partial class EmployeeRosterUserControl : UserControl
             gridEmployees.Columns["ID"]!.FillWeight           = 6;
 
             gridEmployees.Columns["Name"]!.HeaderText         = "Full Name";
-            gridEmployees.Columns["Name"]!.FillWeight         = 24;
+            gridEmployees.Columns["Name"]!.FillWeight         = 20;
 
             gridEmployees.Columns["Department"]!.HeaderText   = "Department";
-            gridEmployees.Columns["Department"]!.FillWeight   = 20;
+            gridEmployees.Columns["Department"]!.FillWeight   = 16;
+
+            gridEmployees.Columns["JobTitle"]!.HeaderText     = "Job Title";
+            gridEmployees.Columns["JobTitle"]!.FillWeight     = 18;
 
             gridEmployees.Columns["Email"]!.HeaderText        = "Email Address";
-            gridEmployees.Columns["Email"]!.FillWeight        = 28;
+            gridEmployees.Columns["Email"]!.FillWeight        = 24;
 
             gridEmployees.Columns["Devices"]!.HeaderText      = "Devices";
-            gridEmployees.Columns["Devices"]!.FillWeight      = 11;
+            gridEmployees.Columns["Devices"]!.FillWeight      = 8;
             gridEmployees.Columns["Devices"]!.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
             gridEmployees.Columns["Devices"]!.DefaultCellStyle.Font = new Font("Segoe UI", 9.5f, FontStyle.Bold, GraphicsUnit.Point);
 
             gridEmployees.Columns["ActiveTickets"]!.HeaderText    = "Active Tickets";
-            gridEmployees.Columns["ActiveTickets"]!.FillWeight    = 11;
+            gridEmployees.Columns["ActiveTickets"]!.FillWeight    = 8;
             gridEmployees.Columns["ActiveTickets"]!.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
             gridEmployees.Columns["ActiveTickets"]!.DefaultCellStyle.Font = new Font("Segoe UI", 9.5f, FontStyle.Bold, GraphicsUnit.Point);
         }

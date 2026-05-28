@@ -20,6 +20,9 @@ public class Employee
     [Required, MaxLength(128)]
     public string Department { get; set; } = string.Empty;
 
+    [Required, MaxLength(128)]
+    public string JobTitle { get; set; } = string.Empty;
+
     [MaxLength(32)]
     public string? PhoneNumber { get; set; }
 

@@ -6,7 +6,8 @@ partial class EmployeeDetailsForm
 
     private System.Windows.Forms.TextBox txtFullName;
     private System.Windows.Forms.TextBox txtEmail;
-    private System.Windows.Forms.TextBox txtDepartment;
+    private System.Windows.Forms.ComboBox cmbDepartment;
+    private System.Windows.Forms.ComboBox cmbJobTitle;
     private System.Windows.Forms.TextBox txtPhoneNumber;
     private System.Windows.Forms.Button btnSave;
     private System.Windows.Forms.Button btnDelete;
@@ -14,6 +15,7 @@ partial class EmployeeDetailsForm
     private System.Windows.Forms.Label lblName;
     private System.Windows.Forms.Label lblEmail;
     private System.Windows.Forms.Label lblDept;
+    private System.Windows.Forms.Label lblJobTitle;
     private System.Windows.Forms.Label lblPhone;
     private System.Windows.Forms.Panel pnl;
 
@@ -30,7 +32,9 @@ partial class EmployeeDetailsForm
     {
         this.txtFullName = new System.Windows.Forms.TextBox();
         this.txtEmail = new System.Windows.Forms.TextBox();
-        this.txtDepartment = new System.Windows.Forms.TextBox();
+        this.cmbDepartment = new System.Windows.Forms.ComboBox();
+        this.cmbJobTitle = new System.Windows.Forms.ComboBox();
+        this.lblJobTitle = new System.Windows.Forms.Label();
         this.txtPhoneNumber = new System.Windows.Forms.TextBox();
         this.btnSave = new System.Windows.Forms.Button();
         this.btnDelete = new System.Windows.Forms.Button();
@@ -101,14 +105,35 @@ partial class EmployeeDetailsForm
         this.lblDept.Location = new System.Drawing.Point(32, 220);
 
         // 
-        // txtDepartment
+        // cmbDepartment
         // 
-        this.txtDepartment.Location = new System.Drawing.Point(32, 244);
-        this.txtDepartment.Size = new System.Drawing.Size(320, 34);
-        this.txtDepartment.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
-        this.txtDepartment.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-        this.txtDepartment.BackColor = System.Drawing.Color.FromArgb(248, 249, 251);
-        this.txtDepartment.ForeColor = System.Drawing.Color.FromArgb(22, 32, 56);
+        this.cmbDepartment.Location = new System.Drawing.Point(32, 244);
+        this.cmbDepartment.Size = new System.Drawing.Size(320, 31);
+        this.cmbDepartment.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+        this.cmbDepartment.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+        this.cmbDepartment.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDown;
+        this.cmbDepartment.BackColor = System.Drawing.Color.FromArgb(248, 249, 251);
+        this.cmbDepartment.ForeColor = System.Drawing.Color.FromArgb(22, 32, 56);
+
+        // 
+        // lblJobTitle
+        // 
+        this.lblJobTitle.Text = "Job Title";
+        this.lblJobTitle.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
+        this.lblJobTitle.ForeColor = System.Drawing.Color.FromArgb(120, 130, 148);
+        this.lblJobTitle.AutoSize = true;
+        this.lblJobTitle.Location = new System.Drawing.Point(32, 290);
+
+        // 
+        // cmbJobTitle
+        // 
+        this.cmbJobTitle.Location = new System.Drawing.Point(32, 314);
+        this.cmbJobTitle.Size = new System.Drawing.Size(320, 31);
+        this.cmbJobTitle.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+        this.cmbJobTitle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+        this.cmbJobTitle.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDown;
+        this.cmbJobTitle.BackColor = System.Drawing.Color.FromArgb(248, 249, 251);
+        this.cmbJobTitle.ForeColor = System.Drawing.Color.FromArgb(22, 32, 56);
 
         // 
         // lblPhone
@@ -117,12 +142,12 @@ partial class EmployeeDetailsForm
         this.lblPhone.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
         this.lblPhone.ForeColor = System.Drawing.Color.FromArgb(120, 130, 148);
         this.lblPhone.AutoSize = true;
-        this.lblPhone.Location = new System.Drawing.Point(32, 290);
+        this.lblPhone.Location = new System.Drawing.Point(32, 360);
 
         // 
         // txtPhoneNumber
         // 
-        this.txtPhoneNumber.Location = new System.Drawing.Point(32, 314);
+        this.txtPhoneNumber.Location = new System.Drawing.Point(32, 384);
         this.txtPhoneNumber.Size = new System.Drawing.Size(320, 34);
         this.txtPhoneNumber.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
         this.txtPhoneNumber.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
@@ -140,7 +165,7 @@ partial class EmployeeDetailsForm
         this.btnSave.FlatAppearance.BorderSize = 0;
         this.btnSave.Cursor = System.Windows.Forms.Cursors.Hand;
         this.btnSave.Size = new System.Drawing.Size(150, 42);
-        this.btnSave.Location = new System.Drawing.Point(32, 380);
+        this.btnSave.Location = new System.Drawing.Point(32, 450);
         this.btnSave.Click += new System.EventHandler(this.OnSaveClicked);
         this.btnSave.MouseEnter += new System.EventHandler(this.btnSave_MouseEnter);
         this.btnSave.MouseLeave += new System.EventHandler(this.btnSave_MouseLeave);
@@ -156,7 +181,7 @@ partial class EmployeeDetailsForm
         this.btnDelete.FlatAppearance.BorderSize = 0;
         this.btnDelete.Cursor = System.Windows.Forms.Cursors.Hand;
         this.btnDelete.Size = new System.Drawing.Size(100, 42);
-        this.btnDelete.Location = new System.Drawing.Point(252, 380);
+        this.btnDelete.Location = new System.Drawing.Point(252, 450);
         this.btnDelete.Click += new System.EventHandler(this.OnDeleteClicked);
         this.btnDelete.MouseEnter += new System.EventHandler(this.btnDelete_MouseEnter);
         this.btnDelete.MouseLeave += new System.EventHandler(this.btnDelete_MouseLeave);
@@ -172,7 +197,9 @@ partial class EmployeeDetailsForm
         this.pnl.Controls.Add(this.lblEmail);
         this.pnl.Controls.Add(this.txtEmail);
         this.pnl.Controls.Add(this.lblDept);
-        this.pnl.Controls.Add(this.txtDepartment);
+        this.pnl.Controls.Add(this.cmbDepartment);
+        this.pnl.Controls.Add(this.lblJobTitle);
+        this.pnl.Controls.Add(this.cmbJobTitle);
         this.pnl.Controls.Add(this.lblPhone);
         this.pnl.Controls.Add(this.txtPhoneNumber);
         this.pnl.Controls.Add(this.btnSave);
@@ -186,7 +213,7 @@ partial class EmployeeDetailsForm
         this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
         this.MaximizeBox = false;
         this.BackColor = System.Drawing.Color.White;
-        this.Size = new System.Drawing.Size(400, 480);
+        this.Size = new System.Drawing.Size(400, 560);
         this.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
         
         this.Controls.Add(this.pnl);

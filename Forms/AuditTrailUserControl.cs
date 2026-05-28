@@ -30,6 +30,7 @@ public partial class AuditTrailUserControl : UserControl
             .Include(l => l.Asset)
             .Include(l => l.PerformedByStaff)
             .OrderByDescending(l => l.Timestamp)
+            .AsEnumerable()
             .Select(l => new
             {
                 l.Id,
@@ -64,6 +65,7 @@ public partial class AuditTrailUserControl : UserControl
             .Include(l => l.Ticket)
             .Include(l => l.PerformedByStaff)
             .OrderByDescending(l => l.Timestamp)
+            .AsEnumerable()
             .Select(l => new
             {
                 l.Id,
